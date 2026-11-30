@@ -1,7 +1,6 @@
 import React from 'react';
 import {
   AlertCircle,
-  ExternalLink,
   Heart,
   Pause,
   Play,
@@ -11,6 +10,7 @@ import {
 } from 'lucide-react';
 import { RadioStation } from '../services/radioBrowserService';
 import MediaLogo from './MediaLogo';
+import SourceLink from './SourceLink';
 
 interface NowPlayingProps {
   station: RadioStation | null;
@@ -123,14 +123,11 @@ const NowPlaying: React.FC<NowPlayingProps> = ({
             <div className="min-w-0">
               <p className="text-xs text-red-700 dark:text-red-300">{audioError}</p>
               {station.homepage && (
-                <a
-                  href={station.homepage}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                <SourceLink
+                  url={station.homepage}
+                  label="Copy station website"
                   className="mt-1 inline-flex items-center gap-1 text-xs font-semibold text-red-700 dark:text-red-300 hover:underline"
-                >
-                  Visit the station website <ExternalLink className="w-3 h-3" />
-                </a>
+                />
               )}
             </div>
           </div>

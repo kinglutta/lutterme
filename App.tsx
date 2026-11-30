@@ -33,6 +33,8 @@ const WriterApplication = lazy(() => import('./pages/WriterApplication'));
 const TopicDetail = lazy(() => import('./pages/TopicDetail'));
 const NewTopic = lazy(() => import('./pages/NewTopic'));
 const Bookmarks = lazy(() => import('./pages/Bookmarks'));
+const InfoPage = lazy(() => import('./pages/InfoPage'));
+const ContactPage = lazy(() => import('./pages/ContactPage'));
 
 const Layout = () => {
   return (
@@ -77,6 +79,11 @@ const App: React.FC = () => {
                             <Route path="community/new" element={<NewTopic />} />
                             <Route path="community/topic/:id" element={<TopicDetail />} />
                             <Route path="roadmap" element={<Roadmap />} />
+                            <Route path="about" element={<InfoPage variant="about" />} />
+                            <Route path="privacy" element={<InfoPage variant="privacy" />} />
+                            <Route path="terms" element={<InfoPage variant="terms" />} />
+                            <Route path="sources" element={<InfoPage variant="sources" />} />
+                            <Route path="contact" element={<ContactPage />} />
                             <Route path="live" element={<LiveMedia />} />
                             <Route path="live-news" element={<LiveNewsPage />} />
                             <Route path="sports" element={<SportsPage />} />

@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useCallback } from 'react';
+import { Link } from 'react-router-dom';
 import { Calendar, Trophy, RefreshCw, ChevronDown, ChevronUp } from 'lucide-react';
 import { fetchGhanaMatches, fetchGhanaPremierLeague, FootballMatch, GhanaLeagueStanding } from '../services/footballService';
 
@@ -183,9 +184,9 @@ const FootballWidget: React.FC = () => {
 
       <div className="mt-3 border-t border-green-200 dark:border-green-700 pt-2 text-[10px] text-gray-400">
         Fixtures and table by{' '}
-        <a href="https://www.espn.com/soccer/" target="_blank" rel="noopener noreferrer" className="hover:text-green-600">
+        <Link to="/sources" className="hover:text-green-600">
           ESPN
-        </a>
+        </Link>
       </div>
     </div>
   );

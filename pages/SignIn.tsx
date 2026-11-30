@@ -114,9 +114,9 @@ const SignIn: React.FC = () => {
             </div>
 
             <div className="text-sm">
-              <a href="mailto:support@lutterme.gh?subject=Password%20reset" className="font-medium text-blue-600 hover:text-blue-500 dark:text-blue-400">
+              <Link to="/contact?topic=Password%20help" className="font-medium text-blue-600 hover:text-blue-500 dark:text-blue-400">
                 Forgot your password?
-              </a>
+              </Link>
             </div>
           </div>
 

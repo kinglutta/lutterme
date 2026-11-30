@@ -1,6 +1,8 @@
 import React, { useState, useEffect, useCallback } from 'react';
-import { Trophy, Calendar, Play, RefreshCw, Clock, MapPin, ExternalLink, Radio, Video } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { Trophy, Calendar, Play, RefreshCw, Clock, MapPin, Radio, Video } from 'lucide-react';
 import { fetchLiveMatches, fetchUpcomingMatches, fetchFinishedMatches, fetchGhanaMatches, SRCMatch } from '../services/sportsService';
+import SourceLink from '../components/SourceLink';
 
 type MatchFilter = 'all' | 'live' | 'upcoming' | 'finished' | 'ghana';
 
@@ -223,15 +225,11 @@ const SportsPage: React.FC = () => {
                     </div>
                     
                     {selectedMatch.stream_url && (
-                      <a
-                        href={selectedMatch.stream_url}
-                        target="_blank"
-                        rel="noopener noreferrer"
+                      <SourceLink
+                        url={selectedMatch.stream_url}
+                        label="Copy ESPN match link"
                         className="flex items-center justify-center gap-2 w-full py-3 bg-green-600 text-white rounded-lg font-bold hover:bg-green-700 transition-colors"
-                      >
-                        <ExternalLink className="w-5 h-5" />
-                        Match on ESPN
-                      </a>
+                      />
                     )}
                   </div>
                 ) : (
@@ -262,14 +260,9 @@ const SportsPage: React.FC = () => {
         )}
 
         <div className="mt-10 text-center text-xs text-gray-400">
-          <a
-            href="https://www.espn.com/soccer/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 hover:text-green-600"
-          >
-            Match data from ESPN <ExternalLink className="w-3 h-3" />
-          </a>
+          <Link to="/sources" className="inline-flex items-center gap-1 hover:text-green-600">
+            Match data from ESPN
+          </Link>
         </div>
       </div>
     </div>

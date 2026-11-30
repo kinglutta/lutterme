@@ -1,8 +1,8 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
 import {
   AlertCircle,
   Award,
-  ExternalLink,
   Heart,
   Info,
   Loader2,
@@ -28,8 +28,6 @@ import AINewsSummary from '../components/AINewsSummary';
 type RadioSort = 'featured' | 'popular' | 'votes' | 'name' | 'quality';
 type TVSort = 'featured' | 'name' | 'official';
 
-const NCA_FM_REGISTER = 'https://nca.org.gh/wp-content/uploads/2026/08/Authorised-FM-Station-Q2-2026.pdf';
-const NCA_TV_REGISTER = 'https://nca.org.gh/wp-content/uploads/2026/08/Authorised-TV-Station-Q2-2026.pdf';
 
 const PAGE_SIZE = 24;
 
@@ -282,12 +280,9 @@ const LiveMedia: React.FC = () => {
             </div>
           </div>
           <div className="flex flex-wrap gap-2 md:justify-end">
-            <a href={NCA_FM_REGISTER} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 rounded-lg border border-ghana-green/30 bg-white px-3 py-2 text-xs font-semibold text-ghana-green hover:bg-ghana-green hover:text-white dark:bg-gray-900">
-              NCA FM register <ExternalLink className="h-3 w-3" />
-            </a>
-            <a href={NCA_TV_REGISTER} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 rounded-lg border border-ghana-green/30 bg-white px-3 py-2 text-xs font-semibold text-ghana-green hover:bg-ghana-green hover:text-white dark:bg-gray-900">
-              NCA TV register <ExternalLink className="h-3 w-3" />
-            </a>
+            <Link to="/sources" className="inline-flex items-center gap-1 rounded-lg border border-ghana-green/30 bg-white px-3 py-2 text-xs font-semibold text-ghana-green hover:bg-ghana-green hover:text-white dark:bg-gray-900">
+              NCA register details
+            </Link>
           </div>
         </div>
 
@@ -720,8 +715,8 @@ const LiveMedia: React.FC = () => {
         {/* Attribution */}
         <footer className="mt-12 border-t border-gray-200 pt-6 text-center text-xs leading-relaxed text-gray-500 dark:border-gray-800">
           <p>
-            Radio directory: <a href="https://www.radio-browser.info/" target="_blank" rel="noopener noreferrer" className="font-semibold hover:text-ghana-red">Radio Browser</a> (community-maintained, keyless API).
-            {' '}Public TV streams: <a href="https://iptv-org.github.io/" target="_blank" rel="noopener noreferrer" className="font-semibold hover:text-ghana-red">IPTV-org</a>.
+            Radio directory: <Link to="/sources" className="font-semibold hover:text-ghana-red">Radio Browser</Link> (community-maintained, keyless API).
+            {' '}Public TV streams: <Link to="/sources" className="font-semibold hover:text-ghana-red">IPTV-org</Link>.
             {' '}Official channels belong to their respective broadcasters.
           </p>
           {tvDirectory && (

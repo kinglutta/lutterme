@@ -3,6 +3,7 @@ import { useAuth } from '../context/AuthContext';
 import { useArticles } from '../context/ArticleContext';
 import { useApplications } from '../context/ApplicationContext';
 import { Navigate, Link } from 'react-router-dom';
+import SourceLink from '../components/SourceLink';
 import {
   Plus,
   Edit,
@@ -17,7 +18,6 @@ import {
   Users,
   UserPlus,
   RefreshCw,
-  ExternalLink,
   Filter,
   ArrowUpDown,
   BarChart3,
@@ -988,14 +988,11 @@ const AdminDashboard: React.FC = () => {
                               {article.author}
                             </div>
                             {article.sourceUrl && (
-                              <a
-                                href={article.sourceUrl}
-                                target="_blank"
-                                rel="noopener noreferrer"
+                              <SourceLink
+                                url={article.sourceUrl}
+                                label="Original"
                                 className="inline-flex items-center gap-1 text-[11px] text-blue-600 dark:text-blue-400 hover:underline mt-0.5"
-                              >
-                                Original <ExternalLink className="w-3 h-3" />
-                              </a>
+                              />
                             )}
                           </td>
                           <td className="px-6 py-4 text-sm text-gray-600 dark:text-gray-400 whitespace-nowrap">

@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useCallback, useRef } from 'react';
+import { Link } from 'react-router-dom';
 import { Cloud, Sun, CloudRain, Wind, Droplets, Thermometer, MapPin, RefreshCw, CloudFog, CloudLightning, CloudSnow, CloudDrizzle } from 'lucide-react';
 import { fetchWeatherByCity, fetchForecast, WeatherData, ForecastData, GHANA_CITIES } from '../services/weatherService';
 
@@ -151,9 +152,9 @@ const WeatherWidget: React.FC = () => {
 
       <div className="mt-3 border-t border-blue-200 dark:border-blue-700 pt-2 text-[10px] text-gray-400">
         Weather data by{' '}
-        <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer" className="hover:text-blue-600">
+        <Link to="/sources" className="hover:text-blue-600">
           Open-Meteo
-        </a>
+        </Link>
       </div>
     </div>
   );

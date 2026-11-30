@@ -2,13 +2,13 @@ import React, { useEffect, useRef, useState } from 'react';
 import type Hls from 'hls.js';
 import {
   AlertCircle,
-  ExternalLink,
   Heart,
   RefreshCw,
   Tv2,
 } from 'lucide-react';
 import { TVChannel } from '../services/tvDirectoryService';
 import MediaLogo from './MediaLogo';
+import SourceLink from './SourceLink';
 
 interface TVPlayerProps {
   channel: TVChannel | null;
@@ -205,24 +205,18 @@ const TVPlayer: React.FC<TVPlayerProps> = ({ channel, isFavorite, onToggleFavori
 
         <div className="mt-4 flex flex-wrap gap-2">
           {channel.officialUrl && (
-            <a
-              href={channel.officialUrl}
-              target="_blank"
-              rel="noopener noreferrer"
+            <SourceLink
+              url={channel.officialUrl}
+              label={isOfficial ? 'Copy YouTube link' : 'Copy source page'}
               className="inline-flex items-center gap-1.5 rounded-lg border border-gray-200 dark:border-gray-700 px-3 py-2 text-xs font-semibold text-gray-700 dark:text-gray-200 hover:border-ghana-red hover:text-ghana-red"
-            >
-              {isOfficial ? 'Open on YouTube' : 'Open source page'} <ExternalLink className="w-3 h-3" />
-            </a>
+            />
           )}
           {channel.streamUrl && (
-            <a
-              href={channel.streamUrl}
-              target="_blank"
-              rel="noopener noreferrer"
+            <SourceLink
+              url={channel.streamUrl}
+              label="Copy stream link"
               className="inline-flex items-center gap-1.5 rounded-lg border border-gray-200 dark:border-gray-700 px-3 py-2 text-xs font-semibold text-gray-700 dark:text-gray-200 hover:border-ghana-red hover:text-ghana-red"
-            >
-              Open stream <ExternalLink className="w-3 h-3" />
-            </a>
+            />
           )}
         </div>
       </div>

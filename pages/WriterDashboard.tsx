@@ -5,6 +5,7 @@ import { useArticles } from '../context/ArticleContext';
 import { Article, ArticleStatus, Category } from '../types';
 import { formatArticleDate } from '../utils/dates';
 import ArticleImage from '../components/ArticleImage';
+import SourceLink from '../components/SourceLink';
 import {
   AlertCircle,
   ArrowRight,
@@ -667,14 +668,11 @@ const WriterDashboard: React.FC = () => {
                                       </span>
                                     )}
                                     {article.sourceUrl && (
-                                      <a
-                                        href={article.sourceUrl}
-                                        target="_blank"
-                                        rel="noopener noreferrer"
+                                      <SourceLink
+                                        url={article.sourceUrl}
+                                        label="Original"
                                         className="inline-flex items-center gap-0.5 text-[10px] text-blue-600 dark:text-blue-400 hover:underline"
-                                      >
-                                        Original <Eye className="w-3 h-3" />
-                                      </a>
+                                      />
                                     )}
                                   </div>
                                 </div>

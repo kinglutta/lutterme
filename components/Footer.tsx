@@ -1,9 +1,20 @@
-import React from 'react';
-import { Facebook, Twitter, Instagram, Youtube, Mail, MapPin, Clock, Link as LinkIcon } from 'lucide-react';
+import React, { useState } from 'react';
+import { Users, Radio, Trophy, Bookmark, Mail, MapPin, Clock, CheckCircle2 } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { writeJSON } from '../utils/storage';
 
 const Footer: React.FC = () => {
   const year = new Date().getFullYear();
+  const [email, setEmail] = useState('');
+  const [subscribed, setSubscribed] = useState(false);
+
+  const handleSubscribe = (event: React.FormEvent) => {
+    event.preventDefault();
+    if (!email.trim()) return;
+    writeJSON('lutterme_newsletter_email', email.trim());
+    setSubscribed(true);
+  };
+
   return (
     <footer className="bg-ghana-black text-gray-200 pt-14 pb-8 border-t border-gray-800">
       <div className="container mx-auto px-4">
@@ -24,19 +35,19 @@ const Footer: React.FC = () => {
               Real-time Ghana news, sports, business, entertainment, and community media — connecting
               the diaspora to the homeland, one story at a time.
             </p>
-            <div className="flex space-x-4">
-              <a href="https://facebook.com/lutterme" target="_blank" rel="noopener noreferrer" className="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center hover:bg-white hover:text-ghana-red transition-colors text-white">
-                <Facebook className="w-4 h-4" />
-              </a>
-              <a href="https://twitter.com/lutterme" target="_blank" rel="noopener noreferrer" className="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center hover:bg-white hover:text-ghana-red transition-colors text-white">
-                <Twitter className="w-4 h-4" />
-              </a>
-              <a href="https://instagram.com/lutterme" target="_blank" rel="noopener noreferrer" className="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center hover:bg-white hover:text-ghana-red transition-colors text-white">
-                <Instagram className="w-4 h-4" />
-              </a>
-              <a href="https://youtube.com/lutterme" target="_blank" rel="noopener noreferrer" className="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center hover:bg-white hover:text-ghana-red transition-colors text-white">
-                <Youtube className="w-4 h-4" />
-              </a>
+            <div className="flex space-x-4" aria-label="Explore LUTTERME without leaving the app">
+              <Link to="/community" title="Community forums" aria-label="Community forums" className="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center hover:bg-white hover:text-ghana-red transition-colors text-white">
+                <Users className="w-4 h-4" />
+              </Link>
+              <Link to="/live" title="Live radio and TV" aria-label="Live radio and TV" className="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center hover:bg-white hover:text-ghana-red transition-colors text-white">
+                <Radio className="w-4 h-4" />
+              </Link>
+              <Link to="/sports" title="Sports" aria-label="Sports" className="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center hover:bg-white hover:text-ghana-red transition-colors text-white">
+                <Trophy className="w-4 h-4" />
+              </Link>
+              <Link to="/bookmarks" title="Saved stories" aria-label="Saved stories" className="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center hover:bg-white hover:text-ghana-red transition-colors text-white">
+                <Bookmark className="w-4 h-4" />
+              </Link>
             </div>
           </div>
 
@@ -59,27 +70,43 @@ const Footer: React.FC = () => {
             <h4 className="text-white font-bold mb-5 uppercase text-xs tracking-widest">Company</h4>
             <ul className="space-y-3 text-sm">
               <li><Link to="/roadmap" className="text-gray-400 hover:text-white transition-colors">Roadmap</Link></li>
-              <li><a href="#" className="text-gray-400 hover:text-white transition-colors cursor-pointer">About Us</a></li>
-              <li><a href="mailto:hello@lutterme.gh?subject=Advertising%20with%20LUTTERME" className="text-gray-400 hover:text-white transition-colors">Advertise</a></li>
-              <li><a href="#" className="text-gray-400 hover:text-white transition-colors cursor-pointer">Privacy Policy</a></li>
-              <li><a href="#" className="text-gray-400 hover:text-white transition-colors cursor-pointer">Terms of Service</a></li>
+              <li><Link to="/about" className="text-gray-400 hover:text-white transition-colors">About Us</Link></li>
+              <li><Link to="/contact?topic=Advertising" className="text-gray-400 hover:text-white transition-colors">Advertise</Link></li>
+              <li><Link to="/sources" className="text-gray-400 hover:text-white transition-colors">Sources & credits</Link></li>
+              <li><Link to="/privacy" className="text-gray-400 hover:text-white transition-colors">Privacy Policy</Link></li>
+              <li><Link to="/terms" className="text-gray-400 hover:text-white transition-colors">Terms of Service</Link></li>
+              <li><Link to="/contact" className="text-gray-400 hover:text-white transition-colors">Contact</Link></li>
             </ul>
           </div>
 
           {/* Newsletter */}
           <div>
             <h4 className="text-white font-bold mb-4 uppercase text-xs tracking-widest">Newsletter</h4>
-            <p className="text-sm text-gray-400 mb-4">Get the latest Ghana news delivered to your inbox daily.</p>
-            <div className="flex flex-col sm:flex-row gap-2">
-              <input
-                type="email"
-                placeholder="Enter your email"
-                className="flex-1 bg-gray-800 text-white px-4 py-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-ghana-yellow text-sm border border-gray-700"
-              />
-              <button className="bg-ghana-red text-white px-5 py-3 rounded-lg font-semibold hover:bg-red-700 transition-colors whitespace-nowrap">
-                Subscribe
-              </button>
-            </div>
+            {subscribed ? (
+              <div className="rounded-lg border border-ghana-green/40 bg-ghana-green/10 p-4 text-sm text-gray-200">
+                <CheckCircle2 className="mb-2 h-5 w-5 text-ghana-green" />
+                <p className="font-semibold">You’re on the list.</p>
+                <p className="mt-1 text-xs text-gray-400">Saved locally in this demo — no email leaves your browser.</p>
+              </div>
+            ) : (
+              <form onSubmit={handleSubscribe} className="space-y-2">
+                <p className="text-sm text-gray-400">Save your email in LUTTERME to follow the daily digest here in the app.</p>
+                <div className="flex flex-col gap-2 sm:flex-row">
+                  <input
+                    type="email"
+                    required
+                    value={email}
+                    onChange={event => setEmail(event.target.value)}
+                    placeholder="Enter your email"
+                    aria-label="Email address for the LUTTERME digest"
+                    className="flex-1 bg-gray-800 text-white px-4 py-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-ghana-yellow text-sm border border-gray-700"
+                  />
+                  <button type="submit" className="bg-ghana-red text-white px-5 py-3 rounded-lg font-semibold hover:bg-red-700 transition-colors whitespace-nowrap">
+                    Subscribe
+                  </button>
+                </div>
+              </form>
+            )}
           </div>
         </div>
 

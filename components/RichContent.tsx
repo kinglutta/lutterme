@@ -89,19 +89,17 @@ const renderNode = (
     case 'HR':
       return <hr key={key} className="my-6 border-gray-200 dark:border-gray-700" />;
     case 'A': {
+      // Publisher links stay as readable references inside the app. The
+      // original source is offered separately as a copyable attribution.
       const href = safeUrl(element.getAttribute('href'));
-      return href ? (
-        <a
+      return (
+        <span
           key={key}
-          href={href}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="font-semibold text-ghana-red underline decoration-ghana-yellow/60 underline-offset-2"
+          title={href ? `Publisher reference: ${href}` : undefined}
+          className="font-semibold text-ghana-red decoration-ghana-yellow/60 underline-offset-2"
         >
           {children}
-        </a>
-      ) : (
-        <span key={key}>{children}</span>
+        </span>
       );
     }
     case 'IMG':

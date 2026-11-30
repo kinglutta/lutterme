@@ -101,8 +101,8 @@ const Header: React.FC = () => {
         </div>
         <div className="flex space-x-4">
           <Link to="/roadmap" className="hover:text-ghana-yellow transition-colors">Roadmap</Link>
-          <a href="mailto:hello@lutterme.gh?subject=Advertising%20with%20LUTTERME" className="hover:text-ghana-yellow transition-colors">Advertise</a>
-          <Link to="/roadmap" className="hover:text-ghana-yellow transition-colors">About Us</Link>
+          <Link to="/contact?topic=Advertising" className="hover:text-ghana-yellow transition-colors">Advertise</Link>
+          <Link to="/about" className="hover:text-ghana-yellow transition-colors">About Us</Link>
         </div>
       </div>
 

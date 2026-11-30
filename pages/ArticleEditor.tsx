@@ -3,7 +3,8 @@ import { useAuth } from '../context/AuthContext';
 import { useArticles } from '../context/ArticleContext';
 import { useParams, useNavigate, Navigate } from 'react-router-dom';
 import { Article, Category, ArticleStatus } from '../types';
-import { Save, ArrowLeft, Upload, Image as ImageIcon, Loader2, Send, ExternalLink } from 'lucide-react';
+import { Save, ArrowLeft, Upload, Image as ImageIcon, Loader2, Send } from 'lucide-react';
+import SourceLink from '../components/SourceLink';
 import { makeId } from '../utils/storage';
 import { createAnimatedArtwork } from '../services/articleArtwork';
 
@@ -194,9 +195,11 @@ const ArticleEditor: React.FC = () => {
                        <p className="text-xs mt-1">Attribution and the original link stay with this story. Add your own reporting or local context before publishing.</p>
                     </div>
                     {formData.sourceUrl && (
-                       <a href={formData.sourceUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 font-semibold hover:underline whitespace-nowrap">
-                          Read original <ExternalLink className="w-3 h-3" />
-                       </a>
+                       <SourceLink
+                          url={formData.sourceUrl}
+                          label="Copy original source"
+                          className="inline-flex items-center gap-1 font-semibold hover:underline whitespace-nowrap"
+                       />
                     )}
                  </div>
              )}

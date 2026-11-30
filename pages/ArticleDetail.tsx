@@ -6,6 +6,7 @@ import NewsCard from '../components/NewsCard';
 import BookmarkButton from '../components/BookmarkButton';
 import ArticleImage from '../components/ArticleImage';
 import RichContent from '../components/RichContent';
+import SourceLink from '../components/SourceLink';
 import { generateArticleSummary } from '../services/geminiService';
 import { Clock, User, Share2, MessageCircle, Sparkles, Facebook, Twitter, ThumbsUp, Send, Volume2, StopCircle, Lock, AlertTriangle, Bookmark, MapPin, ExternalLink, Copy, Check, Minus, Plus } from 'lucide-react';
 import { Article, Comment } from '../types';
@@ -40,6 +41,7 @@ const ArticleDetail: React.FC = () => {
   const [isSpeaking, setIsSpeaking] = useState(false);
   const [fontScale, setFontScale] = useState(1);
   const [copied, setCopied] = useState(false);
+  const [copiedPlatform, setCopiedPlatform] = useState<string | null>(null);
 
   // Comment State
   const [comments, setComments] = useState<Comment[]>(() =>
@@ -136,20 +138,15 @@ const ArticleDetail: React.FC = () => {
   const shareUrl = window.location.href;
   const shareText = encodeURIComponent(article.title);
 
-  const handleShare = (platform: 'facebook' | 'twitter' | 'whatsapp') => {
-    let url = '';
-    switch (platform) {
-      case 'facebook':
-        url = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shareUrl)}`;
-        break;
-      case 'twitter':
-        url = `https://twitter.com/intent/tweet?url=${encodeURIComponent(shareUrl)}&text=${shareText}`;
-        break;
-      case 'whatsapp':
-        url = `https://wa.me/?text=${shareText}%20${encodeURIComponent(shareUrl)}`;
-        break;
+  const handleShare = async (platform: 'facebook' | 'twitter' | 'whatsapp') => {
+    const message = `${decodeURIComponent(shareText)}\n${shareUrl}`;
+    try {
+      await navigator.clipboard.writeText(message);
+      setCopiedPlatform(platform);
+      window.setTimeout(() => setCopiedPlatform(null), 1800);
+    } catch {
+      window.prompt('Copy this share text:', message);
     }
-    window.open(url, '_blank', 'width=600,height=400');
   };
 
   const handleCopyLink = async () => {
@@ -354,14 +351,11 @@ const ArticleDetail: React.FC = () => {
                       </div>
                    </div>
                    {article.sourceUrl && (
-                      <a
-                         href={article.sourceUrl}
-                         target="_blank"
-                         rel="noopener noreferrer"
+                      <SourceLink
+                         url={article.sourceUrl}
+                         label="Copy original source"
                          className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-gray-500 underline decoration-gray-300 underline-offset-2 transition-colors hover:text-ghana-red dark:text-gray-400 dark:decoration-gray-600"
-                      >
-                         Original source <ExternalLink className="w-3 h-3" />
-                      </a>
+                      />
                    )}
                 </div>
              )}
@@ -383,22 +377,28 @@ const ArticleDetail: React.FC = () => {
                       {copied ? 'Link copied' : 'Copy in-app link'}
                    </button>
                    <button 
+                      type="button"
                       onClick={() => handleShare('facebook')}
                       className="flex items-center gap-2 px-3 py-2 rounded-full border border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors text-xs font-medium"
                    >
-                      <Facebook className="w-3.5 h-3.5 fill-current" /> Facebook
+                      {copiedPlatform === 'facebook' ? <Check className="w-3.5 h-3.5 text-ghana-green" /> : <Facebook className="w-3.5 h-3.5 fill-current" />}
+                      {copiedPlatform === 'facebook' ? 'Copied for Facebook' : 'Copy for Facebook'}
                    </button>
                    <button 
+                      type="button"
                       onClick={() => handleShare('twitter')}
                       className="flex items-center gap-2 px-3 py-2 rounded-full border border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors text-xs font-medium"
                    >
-                      <Twitter className="w-3.5 h-3.5 fill-current" /> Twitter
+                      {copiedPlatform === 'twitter' ? <Check className="w-3.5 h-3.5 text-ghana-green" /> : <Twitter className="w-3.5 h-3.5 fill-current" />}
+                      {copiedPlatform === 'twitter' ? 'Copied for X' : 'Copy for X'}
                    </button>
                    <button 
+                      type="button"
                       onClick={() => handleShare('whatsapp')}
                       className="flex items-center gap-2 px-3 py-2 rounded-full border border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors text-xs font-medium"
                    >
-                      <MessageCircle className="w-3.5 h-3.5 fill-current" /> WhatsApp
+                      {copiedPlatform === 'whatsapp' ? <Check className="w-3.5 h-3.5 text-ghana-green" /> : <MessageCircle className="w-3.5 h-3.5 fill-current" />}
+                      {copiedPlatform === 'whatsapp' ? 'Copied for WhatsApp' : 'Copy for WhatsApp'}
                    </button>
                </div>
             </div>

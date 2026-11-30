@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useCallback } from 'react';
+import { Link } from 'react-router-dom';
 import { RefreshCw } from 'lucide-react';
 import { fetchExchangeRates, ExchangeRateData } from '../services/exchangeRateService';
 
@@ -97,9 +98,9 @@ const ExchangeRateWidget: React.FC = () => {
 
       <div className="mt-3 border-t border-green-200 dark:border-green-700 pt-2 text-[10px] text-gray-400 text-center">
         Rates by{' '}
-        <a href="https://www.exchangerate-api.com/" target="_blank" rel="noopener noreferrer" className="hover:text-green-600">
+        <Link to="/sources" className="hover:text-green-600">
           exchangerate-api.com
-        </a>
+        </Link>
       </div>
     </div>
   );

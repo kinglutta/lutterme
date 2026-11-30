@@ -245,9 +245,9 @@ const LiveNewsPage: React.FC = () => {
 
         <div className="mt-12 text-center text-xs text-gray-400">
           Headlines from{' '}
-          <a href="https://www.bing.com/news" target="_blank" rel="noopener noreferrer" className="hover:text-ghana-red">Bing News</a>
+          <Link to="/sources" className="hover:text-ghana-red">Bing News</Link>
           {' '}via{' '}
-          <a href="https://rss2json.com/" target="_blank" rel="noopener noreferrer" className="hover:text-ghana-red">RSS2JSON</a>
+          <Link to="/sources" className="hover:text-ghana-red">RSS2JSON</Link>
           {' '}· Publisher thumbnails where available; generated LUTTERME artwork otherwise
         </div>
       </div>

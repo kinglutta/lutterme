@@ -95,7 +95,9 @@ New publisher items are **auto-published**, but they are always labelled as publ
 - a direct link to the original report (`sourceUrl`), and
 - a clear statement that the story is not LUTTERME original reporting.
 
-Readers never have to leave the app to finish a story. AutoWire stores sanitized publisher markup in `bodyHtml`, and the in-app reader renders it with a safe tag whitelist, animated image fallbacks, adjustable text size, listen-aloud, bookmarking, comments, copy-link and related stories. Ticker, live-feed and headline “Read” actions all open the internal article reader; the original-outlet link remains as secondary attribution in a new tab.
+Readers never have to leave the app to finish a story. AutoWire stores sanitized publisher markup in `bodyHtml`, and the in-app reader renders it with a safe tag whitelist, animated image fallbacks, adjustable text size, listen-aloud, bookmarking, comments, copy-link and related stories. Ticker, live-feed and headline “Read” actions all open the internal article reader; the original-outlet URL remains available as a copyable secondary attribution, and inline publisher links are kept as references inside the story instead of click-through exits.
+
+The same rule applies across the rest of the product: provider credits, “Advertise”, password help, roadmap/about/privacy/terms/sources and the newsletter now resolve to internal routes or local forms. Live radio and TV streams play in the in-app players; station/stream URLs are copyable rather than opening another site.
 
 Duplicate IDs and normalized headlines are removed before publication, and the number of stored auto-published briefs is capped. The publisher's RSS thumbnail is used when it loads; otherwise the app shows deterministic animated LUTTERME artwork. No photos or headlines are fabricated.
 
