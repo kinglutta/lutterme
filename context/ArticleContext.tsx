@@ -10,6 +10,7 @@ import React, {
 } from 'react';
 import { Article } from '../types';
 import { MOCK_ARTICLES } from '../constants';
+import { DESK_BRIEFS, DESK_BRIEFS_VERSION } from '../curated_briefs';
 import { fetchPublisherHeadlines } from '../services/publisherFeedService';
 import { readJSON, writeJSON } from '../utils/storage';
 
@@ -32,6 +33,7 @@ const ArticleContext = createContext<ArticleContextType | undefined>(undefined);
 const STORAGE_KEY = 'lutterme_articles';
 const LAST_IMPORT_KEY = 'lutterme_last_publisher_import';
 const SCAN_SOURCES_KEY = 'lutterme_last_scan_sources';
+const DESK_BRIEFS_VERSION_KEY = 'lutterme_desk_briefs_version';
 const IMPORT_INTERVAL_MS = 10 * 60 * 1000;
 const MAX_AUTO_ARTICLES = 120;
 
@@ -101,6 +103,19 @@ export const ArticleProvider: React.FC<{ children: ReactNode }> = ({ children })
     writeJSON(STORAGE_KEY, articles);
   }, [articles]);
 
+  // Ship hand-curated, source-credited briefs to existing browser libraries
+  // once. The version key means a deleted brief is not resurrected later.
+  useEffect(() => {
+    const appliedVersion = readJSON<number>(DESK_BRIEFS_VERSION_KEY, 0);
+    if (appliedVersion >= DESK_BRIEFS_VERSION) return;
+
+    setArticles(prev => {
+      const knownIds = new Set(prev.map(article => article.id));
+      return [...DESK_BRIEFS.filter(article => !knownIds.has(article.id)), ...prev];
+    });
+    writeJSON(DESK_BRIEFS_VERSION_KEY, DESK_BRIEFS_VERSION);
+  }, []);
+
   const publishedArticles = useMemo(
     () => articles.filter(article => article.status === 'published'),
     [articles]
@@ -142,10 +157,14 @@ export const ArticleProvider: React.FC<{ children: ReactNode }> = ({ children })
 
     try {
       const result = await fetchPublisherHeadlines(force);
-      const knownIds = new Set(articlesRef.current.map(article => article.id));
-      const knownTitles = new Set(
-        articlesRef.current.map(article => normalizeHeadline(article.title))
-      );
+      const knownIds = new Set([
+        ...articlesRef.current.map(article => article.id),
+        ...DESK_BRIEFS.map(article => article.id),
+      ]);
+      const knownTitles = new Set([
+        ...articlesRef.current.map(article => normalizeHeadline(article.title)),
+        ...DESK_BRIEFS.map(article => normalizeHeadline(article.title)),
+      ]);
       const fresh = result.articles.filter(article =>
         !knownIds.has(article.id) && !knownTitles.has(normalizeHeadline(article.title))
       );
