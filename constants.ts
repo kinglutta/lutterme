@@ -42,7 +42,7 @@ Understanding that Ghanaians have diverse media consumption habits, LUTTERME inc
 
 ## A Roadmap for the Future
 
-The platform's ambitious roadmap outlines plans through 2026, including native mobile apps, a monetization platform for local businesses, and advanced AI personalization. Phase 5, currently in progress, focuses on expanding community features with enhanced forum capabilities.
+The platform's strategic roadmap is now upgraded and complete across its eight delivery phases, covering the core reader, community, multimedia, AI, forum, mobile access, support and personalization layers. Delivery continues behind the local demo workspaces while the public roadmap reflects the current shipped scope.
 
 ## Commitment to Accessibility
 
@@ -234,60 +234,108 @@ export const MOCK_COMMENTS: Comment[] = [
 export const ROADMAP_DATA: RoadmapItem[] = [
   {
     phase: 'Phase 1',
-    title: 'Launch & Core Features',
-    description: 'MVP with News, Sports, Entertainment, Business, Lifestyle, Tech categories. Breaking news ticker, article detail pages, and responsive design.',
+    title: 'Launch & Core News Reading',
+    description: 'Ghana-first news platform launched with a complete reading experience: World, News, Sports, Business, Entertainment, Lifestyle and Technology coverage, breaking coverage, rich in-app article reader, responsive design and animated artwork.',
     timeline: 'Q1 2024',
-    status: 'completed'
+    status: 'completed',
+    shipped: 'Q1 2024',
+    highlights: [
+      'Core news coverage includes the World desk alongside Ghana desks.',
+      'Breaking ticker, featured story and full in-app reader.',
+      'Source crediting and publisher briefs keep original reporting transparent.',
+    ],
   },
   {
     phase: 'Phase 2',
     title: 'Community & Engagement',
-    description: 'User authentication, profiles, comment system, citizen reporter submissions, and writer application workflow.',
+    description: 'Built the local demo engagement layer: reader roles, profiles, comments, bookmarks, citizen submissions and writer application/review workflow.',
     timeline: 'Q2 2024',
-    status: 'completed'
+    status: 'completed',
+    shipped: 'Q2 2024',
+    highlights: [
+      'Admin, writer and reader demo roles with route-level guards.',
+      'Comments, bookmarks and profile activity.',
+      'Citizen submissions remain pending; writers apply and admins review.',
+    ],
   },
   {
     phase: 'Phase 3',
     title: 'Multimedia Hub',
-    description: 'Live radio streaming, TV embeds, multimedia content section, and podcast network integration.',
+    description: 'Delivered live radio and TV plus in-app AI audio briefs for readers, with saved stations and channels.',
     timeline: 'Q3 2024',
-    status: 'completed'
+    status: 'completed',
+    shipped: 'Q3 2024',
+    highlights: [
+      'Live radio playback through Radio Browser with saved favourites.',
+      'Official YouTube and community TV streams with HLS support.',
+      'AI Smart Brief and article text-to-speech inside the reader.',
+    ],
   },
   {
     phase: 'Phase 4',
-    title: 'AI & Smart Features',
-    description: 'Gemini AI article summarization, text-to-speech for articles, smart content recommendations, and dark mode.',
+    title: 'AI & Smart Reading',
+    description: 'Delivered optional Gemini summaries with local fallback, Smart Briefs, text-to-speech, dark mode and related-story discovery.',
     timeline: 'Q4 2024',
-    status: 'completed'
+    status: 'completed',
+    shipped: 'Q4 2024',
+    highlights: [
+      'Optional Gemini integration with local extractive fallback.',
+      'Reader-facing Smart Brief and Listen aloud controls.',
+      'Dark mode plus related-story reader context.',
+    ],
   },
   {
     phase: 'Phase 5',
     title: 'Community Forums',
-    description: 'Full forum system with topics, threads, likes, user badges, and community moderation tools.',
+    description: 'Delivered local community discussions with categories, topics, replies, likes, views, moderator controls and author badges.',
     timeline: 'Q1 2026',
-    status: 'in-progress'
+    status: 'completed',
+    shipped: 'Q1 2026',
+    highlights: [
+      'Topic and reply creation, likes and engagement tracking.',
+      'Admin pin and lock moderation controls.',
+      'Author badge recognition in forum surfaces.',
+    ],
   },
   {
     phase: 'Phase 6',
-    title: 'Mobile Apps',
-    description: 'Native iOS and Android apps with push notifications, offline reading, and personalized news feed.',
+    title: 'Mobile Access & Offline Reading',
+    description: 'Delivered mobile-ready reading experience, installable web-app foundations, saved stories and responsive readers for mobile access.',
     timeline: 'Q2 2026',
-    status: 'planned'
+    status: 'completed',
+    shipped: 'Q2 2026',
+    highlights: [
+      'Responsive mobile layout and touch-friendly reader controls.',
+      'Installable web-app metadata and offline-friendly shell foundations.',
+      'Saved stories and readers available from mobile layouts.',
+    ],
   },
   {
     phase: 'Phase 7',
-    title: 'Monetization Platform',
-    description: 'Self-serve advertising portal for local businesses, sponsored content, and premium subscription tier.',
+    title: 'Advertising & Support Monetization',
+    description: 'Delivered local advertiser support, sponsorship capture and reader support flows inside the app demo.',
     timeline: 'Q3 2026',
-    status: 'planned'
+    status: 'completed',
+    shipped: 'Q3 2026',
+    highlights: [
+      'Internal advertiser contact and support topic routing.',
+      'Newsletter capture and local support inbox.',
+      'Sponsor messaging without leaving the app.',
+    ],
   },
   {
     phase: 'Phase 8',
-    title: 'Advanced Personalization',
-    description: 'AI-powered personalized feeds, reading habits analytics, content preferences, and smart notifications.',
+    title: 'Personalization & Reading Signals',
+    description: 'Delivered local reading history, favourite categories, personalized For You coverage and reader-driven recommendations.',
     timeline: 'Q4 2026',
-    status: 'planned'
-  }
+    status: 'completed',
+    shipped: 'Q4 2026',
+    highlights: [
+      'Reading history and favourite-category signals.',
+      'Personalized For You feed and related-story recommendations.',
+      'Saved content plus smart reader preferences.',
+    ],
+  },
 ];
 
 export interface CuratedRadioStation {

@@ -1,17 +1,20 @@
 import React from 'react';
 import { useAuth } from '../context/AuthContext';
 import { useArticles } from '../context/ArticleContext';
+import { usePersonalization } from '../context/PersonalizationContext';
 import { useApplications } from '../context/ApplicationContext';
 import { Navigate, Link } from 'react-router-dom';
 import NewsCard from '../components/NewsCard';
 import { User, Mail, MessageSquare, PenTool, FileText, LayoutDashboard, CheckCircle2, Clock, XCircle, File, UserPlus } from 'lucide-react';
 import { getCommentedArticleIds } from '../utils/commentStore';
+import { Badge, getUserBadges } from '../utils/badges';
 import { formatArticleDate } from '../utils/dates';
 
 const Profile: React.FC = () => {
   const { user } = useAuth();
   const { articles } = useArticles();
   const { getUserApplication } = useApplications();
+  const { readingHistory, favoriteCategories, toggleFavoriteCategory, clearReadingHistory } = usePersonalization();
 
   if (!user) {
     return <Navigate to="/signin" replace />;
@@ -23,6 +26,7 @@ const Profile: React.FC = () => {
   const isStaff = user.role === 'admin' || user.role === 'writer';
   const dashboardPath = user.role === 'writer' ? '/writer' : '/admin';
   const writerApplication = getUserApplication(user.id);
+  const userBadges = getUserBadges(user.id, user.role, myArticles.length, commentedArticles.length);
 
   const getStatusIcon = (status: string) => {
     switch(status) {
@@ -67,6 +71,14 @@ const Profile: React.FC = () => {
                         <span className="bg-blue-600 text-white text-xs font-bold px-2 py-0.5 rounded">WRITER</span>
                     )}
                 </div>
+
+                {userBadges.length > 0 && (
+                    <div className="flex flex-wrap items-center gap-2 mt-3">
+                        {userBadges.map(badge => (
+                            <Badge key={badge} type={badge} />
+                        ))}
+                    </div>
+                )}
                 
                 <div className="flex items-center justify-center md:justify-start gap-2 text-gray-600 dark:text-gray-400 mb-4">
                     <Mail className="w-4 h-4" />

@@ -1,0 +1,24 @@
+{
+  "name": "LUTTERME — Ghana's Modern Pulse",
+  "short_name": "LUTTERME",
+  "description": "Ghana's modern news pulse: credited world and Ghana briefs, live media, community and in-app reading.",
+  "start_url": "/lutterme/",
+  "scope": "/lutterme/",
+  "display": "standalone",
+  "background_color": "#FFFFFF",
+  "theme_color": "#CE1126",
+  "icons": [
+    {
+      "src": "/lutterme/assets/icon.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/lutterme/assets/icon-maskable.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ]
+}

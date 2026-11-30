@@ -5,6 +5,7 @@ import Footer from './components/Footer';
 import BreakingNews from './components/BreakingNews';
 import { AuthProvider } from './context/AuthContext';
 import { ArticleProvider } from './context/ArticleContext';
+import { PersonalizationProvider } from './context/PersonalizationContext';
 import { ApplicationProvider } from './context/ApplicationContext';
 import { ForumProvider } from './context/ForumContext';
 import { BookmarkProvider } from './context/BookmarkContext';
@@ -61,53 +62,55 @@ const App: React.FC = () => {
   return (
     <AuthProvider>
       <ArticleProvider>
-        <ApplicationProvider>
-          <ForumProvider>
-            <BookmarkProvider>
-              <SearchProvider>
-                <LiveNewsProvider>
-                  <IPTVProvider>
-                    <StationsProvider>
-                      <Router>
-                        <Routes>
-                          <Route path="/" element={<Layout />}>
-                            <Route index element={<Home />} />
-                            <Route path="search" element={<SearchResults />} />
-                            <Route path="article/:id" element={<ArticleDetail />} />
-                            <Route path="category/:category" element={<Home />} />
-                            <Route path="community" element={<Community />} />
-                            <Route path="community/new" element={<NewTopic />} />
-                            <Route path="community/topic/:id" element={<TopicDetail />} />
-                            <Route path="roadmap" element={<Roadmap />} />
-                            <Route path="about" element={<InfoPage variant="about" />} />
-                            <Route path="privacy" element={<InfoPage variant="privacy" />} />
-                            <Route path="terms" element={<InfoPage variant="terms" />} />
-                            <Route path="sources" element={<InfoPage variant="sources" />} />
-                            <Route path="contact" element={<ContactPage />} />
-                            <Route path="live" element={<LiveMedia />} />
-                            <Route path="live-news" element={<LiveNewsPage />} />
-                            <Route path="sports" element={<SportsPage />} />
-                            <Route path="signin" element={<SignIn />} />
-                            <Route path="signup" element={<SignUp />} />
-                            <Route path="profile" element={<Profile />} />
-                            <Route path="bookmarks" element={<Bookmarks />} />
-                            <Route path="submit-story" element={<SubmitStory />} />
-                            <Route path="apply-writer" element={<WriterApplication />} />
-                            <Route path="admin" element={<AdminDashboard />} />
-                            <Route path="writer" element={<WriterDashboard />} />
-                            <Route path="admin/editor" element={<ArticleEditor />} />
-                            <Route path="admin/editor/:id" element={<ArticleEditor />} />
-                            <Route path="*" element={<Navigate to="/" replace />} />
-                          </Route>
-                        </Routes>
-                      </Router>
-                    </StationsProvider>
-                  </IPTVProvider>
-                </LiveNewsProvider>
-              </SearchProvider>
-            </BookmarkProvider>
-          </ForumProvider>
-        </ApplicationProvider>
+        <PersonalizationProvider>
+          <ApplicationProvider>
+            <ForumProvider>
+              <BookmarkProvider>
+                <SearchProvider>
+                  <LiveNewsProvider>
+                    <IPTVProvider>
+                      <StationsProvider>
+                        <Router>
+                          <Routes>
+                            <Route path="/" element={<Layout />}>
+                              <Route index element={<Home />} />
+                              <Route path="search" element={<SearchResults />} />
+                              <Route path="article/:id" element={<ArticleDetail />} />
+                              <Route path="category/:category" element={<Home />} />
+                              <Route path="community" element={<Community />} />
+                              <Route path="community/new" element={<NewTopic />} />
+                              <Route path="community/topic/:id" element={<TopicDetail />} />
+                              <Route path="roadmap" element={<Roadmap />} />
+                              <Route path="about" element={<InfoPage variant="about" />} />
+                              <Route path="privacy" element={<InfoPage variant="privacy" />} />
+                              <Route path="terms" element={<InfoPage variant="terms" />} />
+                              <Route path="sources" element={<InfoPage variant="sources" />} />
+                              <Route path="contact" element={<ContactPage />} />
+                              <Route path="live" element={<LiveMedia />} />
+                              <Route path="live-news" element={<LiveNewsPage />} />
+                              <Route path="sports" element={<SportsPage />} />
+                              <Route path="signin" element={<SignIn />} />
+                              <Route path="signup" element={<SignUp />} />
+                              <Route path="profile" element={<Profile />} />
+                              <Route path="bookmarks" element={<Bookmarks />} />
+                              <Route path="submit-story" element={<SubmitStory />} />
+                              <Route path="apply-writer" element={<WriterApplication />} />
+                              <Route path="admin" element={<AdminDashboard />} />
+                              <Route path="writer" element={<WriterDashboard />} />
+                              <Route path="admin/editor" element={<ArticleEditor />} />
+                              <Route path="admin/editor/:id" element={<ArticleEditor />} />
+                              <Route path="*" element={<Navigate to="/" replace />} />
+                            </Route>
+                          </Routes>
+                        </Router>
+                      </StationsProvider>
+                    </IPTVProvider>
+                  </LiveNewsProvider>
+                </SearchProvider>
+              </BookmarkProvider>
+            </ForumProvider>
+          </ApplicationProvider>
+        </PersonalizationProvider>
       </ArticleProvider>
     </AuthProvider>
   );

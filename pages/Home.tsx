@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useArticles } from '../context/ArticleContext';
+import { usePersonalization } from '../context/PersonalizationContext';
 import NewsCard from '../components/NewsCard';
 import Sidebar from '../components/Sidebar';
 import LiveNewsSection from '../components/LiveNewsSection';
@@ -22,6 +23,7 @@ const categoryImage: Record<string, string> = {
 const Home: React.FC = () => {
   const { category } = useParams<{ category: string }>();
   const { publishedArticles } = useArticles();
+  const { getForYouArticles } = usePersonalization();
 
   const categorySlug = category?.toLowerCase() === 'tech' ? 'technology' : category?.toLowerCase();
   const filteredArticles = category
@@ -29,6 +31,8 @@ const Home: React.FC = () => {
     : publishedArticles;
 
   const displayArticles = filteredArticles.length > 0 ? filteredArticles : [];
+
+  const forYouArticles = !category ? getForYouArticles(publishedArticles, 6) : [];
 
   const featured = displayArticles[0];
   const latestNews = displayArticles.filter(a => a.id !== featured?.id);
@@ -125,6 +129,21 @@ const Home: React.FC = () => {
                 ))}
               </div>
             </div>
+          )}
+
+          {/* Personalized For You coverage - Only on Homepage */}
+          {!category && forYouArticles.length > 0 && (
+            <section className="mb-10">
+              <div className="flex items-center justify-between mb-6">
+                <h2 className="text-2xl font-bold border-l-4 border-ghana-red pl-3 text-gray-900 dark:text-white">For You</h2>
+                <span className="text-xs font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400">Personalized coverage</span>
+              </div>
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                {forYouArticles.map(article => (
+                  <NewsCard key={article.id} article={article} />
+                ))}
+              </div>
+            </section>
           )}
 
           {/* Multimedia Strip - Only on Homepage */}

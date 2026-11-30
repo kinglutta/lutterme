@@ -61,6 +61,10 @@ export interface RoadmapItem {
   description: string;
   timeline: string;
   status: 'completed' | 'in-progress' | 'planned';
+  /** Delivered outcomes that should appear on the upgraded roadmap card. */
+  highlights?: string[];
+  /** Human-readable delivery milestone for completed phases. */
+  shipped?: string;
 }
 
 export type MediaType = 'radio' | 'tv';

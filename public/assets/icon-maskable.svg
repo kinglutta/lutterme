@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-label="LUTTERME">
+  <rect width="512" height="512" fill="#CE1126" />
+  <rect y="112" width="512" height="104" fill="#FCD116" />
+  <rect y="216" width="512" height="104" fill="#006B3F" />
+  <circle cx="256" cy="256" r="52" fill="#000000" />
+</svg>

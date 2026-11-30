@@ -13,6 +13,7 @@ import { Article, Comment } from '../types';
 import { useAuth } from '../context/AuthContext';
 import { useArticles } from '../context/ArticleContext';
 import { useLiveNews } from '../context/LiveNewsContext';
+import { usePersonalization } from '../context/PersonalizationContext';
 import { getArticleComments, saveArticleComments } from '../utils/commentStore';
 import { makeId } from '../utils/storage';
 import { formatArticleDate } from '../utils/dates';
@@ -28,6 +29,7 @@ const ArticleDetail: React.FC = () => {
   const { articles, getArticle, publishedArticles, addArticle } = useArticles();
   const { liveArticles } = useLiveNews();
   const { user } = useAuth();
+  const { recordArticleView, getRecommendedArticles } = usePersonalization();
 
   // Live/ticker stories may arrive through router state, or be found directly
   // in the live feed, so every internal link opens a real in-app article.
@@ -49,9 +51,7 @@ const ArticleDetail: React.FC = () => {
   );
   const [newCommentText, setNewCommentText] = useState('');
 
-  const relatedArticles = publishedArticles
-    .filter(a => a.category === article?.category && a.id !== article?.id)
-    .slice(0, 3);
+  const recommendedArticles = getRecommendedArticles(article, 3);
 
   // Make a routed live brief part of the local library so bookmarking,
   // comments and related stories work exactly like any other article.
@@ -61,6 +61,10 @@ const ArticleDetail: React.FC = () => {
       addArticle(sourceArticle);
     }
   }, [routedArticle, liveArticle, addArticle, getArticle]);
+
+  useEffect(() => {
+    if (article) recordArticleView(article.id);
+  }, [article?.id, recordArticleView]);
 
   // Scroll Progress Listener
   useEffect(() => {
@@ -487,12 +491,12 @@ const ArticleDetail: React.FC = () => {
                )}
             </div>
             
-            {/* Related Articles */}
-            {relatedArticles.length > 0 && (
+            {/* Recommended Stories */}
+            {recommendedArticles.length > 0 && (
                 <div className="border-t border-gray-100 dark:border-gray-800 pt-8 mt-12">
-                     <h3 className="text-xl font-bold mb-6 text-gray-900 dark:text-white">Related Stories</h3>
+                     <h3 className="text-xl font-bold mb-6 text-gray-900 dark:text-white">Recommended for You</h3>
                      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                        {relatedArticles.map(article => (
+                        {recommendedArticles.map(article => (
                             <NewsCard key={article.id} article={article} variant="standard" />
                         ))}
                      </div>

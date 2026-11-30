@@ -13,3 +13,11 @@ root.render(
     <App />
   </React.StrictMode>
 );
+
+if ('serviceWorker' in navigator && import.meta.env.PROD) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('/lutterme/sw.js').catch(error => {
+      console.warn('LUTTERME service worker registration failed:', error);
+    });
+  });
+}
