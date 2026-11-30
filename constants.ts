@@ -42,7 +42,7 @@ Understanding that Ghanaians have diverse media consumption habits, LUTTERME inc
 
 ## A Roadmap for the Future
 
-The platform's strategic roadmap is now upgraded and complete across its first eight delivery phases, with Phase 9 — Production Native Apps & Backend — beginning the next cycle and Phase 10 — Production Growth & Native Store Launch — preparing the following stage. Delivery continues behind the local demo workspaces while the public roadmap reflects the current shipped scope.
+The platform's strategic roadmap is now upgraded and complete across its first eight delivery phases, with Phase 9 — Production Native Apps & Backend — in progress on native shell, backend client and push delivery foundations, and Phase 10 — Production Growth & Native Store Launch — preparing the following stage. Delivery continues behind the local demo workspaces while the public roadmap reflects the current shipped scope.
 
 ## Commitment to Accessibility
 
@@ -339,11 +339,14 @@ export const ROADMAP_DATA: RoadmapItem[] = [
   {
     phase: 'Phase 9',
     title: 'Production Native Apps & Backend',
-    description: 'Next delivery phase: move the proven in-app experience into native app shells and production backend services while preserving credited, no-exit reading.',
+    description: 'Delivery phase: move the proven in-app experience into native app shells and production backend services while preserving credited, no-exit reading.',
     timeline: 'Q1 2027',
     status: 'in-progress',
     shipped: 'Q1 2027',
     highlights: [
+      'Native runtime detection and responsive web-shell foundation for app store wrappers.',
+      'Backend API client with VITE_-based base URL and local demo fallback.',
+      'Push notification service with VAPID key support and graceful degradation.',
       'Native iOS and Android shells around the responsive web reader.',
       'Production authentication, articles, comments, forums and media storage.',
       'Push notifications, offline sync and reader analytics.',

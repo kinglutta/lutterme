@@ -78,7 +78,7 @@ Prerequisites: Node.js and npm.
    | Summaries | Built-in local brief; optional Gemini upgrade |
    | Artwork fallback | Deterministic animated SVG generated locally, keyed by category and headline |
 
-   The only supported environment variable is optional: `VITE_GEMINI_API_KEY`. Without it, summaries use a local extractive brief. Because Vite embeds `VITE_*` values in the browser bundle, only use a restricted key if you add one. Never commit `.env.local`. Responses are cached briefly to stay within the free tiers, and widgets show loading, error and empty states when a source is unavailable.
+   The supported environment variables are optional: `VITE_GEMINI_API_KEY` for AI-generated summaries instead of the built-in local brief, `VITE_API_BASE_URL` for the Phase 9 production backend API, and `VITE_VAPID_PUBLIC_KEY` for Phase 9 push notifications. Without the keys, summaries use a local extractive brief and the backend/push layers fall back to local behaviour. Because Vite embeds `VITE_*` values in the browser bundle, only use restricted keys if you add one. Never commit `.env.local`. Responses are cached briefly to stay within the free tiers, and widgets show loading, error and empty states when a source is unavailable.
 
 3. Start the app:
 
