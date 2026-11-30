@@ -22,6 +22,8 @@ export interface Article {
   title: string;
   excerpt: string;
   content: string;
+  /** Sanitized publisher HTML rendered by the in-app reader when available. */
+  bodyHtml?: string;
   category: Category;
   author: string;
   authorId: string;

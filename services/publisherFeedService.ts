@@ -214,7 +214,8 @@ const toArticle = (
       : sourceName;
   const title = cleanText(parsed.title);
   const description = cleanText(item.description);
-  const body = cleanText(item.content || item.description);
+  const rawBody = item.content || item.description || '';
+  const body = cleanText(rawBody);
   const categories = Array.isArray(item.categories) ? item.categories.join(' ') : '';
   const inferred = inferCategory(`${title} ${description} ${categories}`);
   const category = inferred === Category.News ? defaultCategory : inferred;
@@ -230,6 +231,9 @@ const toArticle = (
     id: `publisher-${hashId(item.guid || item.link)}`,
     title,
     excerpt: summary.substring(0, 220),
+    // Keep the publisher's own markup so LUTTERME can render the full story
+    // in-app instead of sending readers away just to finish an article.
+    bodyHtml: rawBody ? rawBody.substring(0, MAX_CONTENT_CHARS * 2) : undefined,
     content: [
       `Publisher syndication from ${outlet}. LUTTERME is crediting the original outlet; this is not LUTTERME original reporting.`,
       '',

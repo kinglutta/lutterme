@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useLiveNews } from '../context/LiveNewsContext';
-import { RefreshCw, Clock, ExternalLink, ChevronDown, Loader2, AlertCircle, Video } from 'lucide-react';
+import { RefreshCw, Clock, ChevronDown, Loader2, AlertCircle } from 'lucide-react';
 import { Category } from '../types';
 import NewsCard from './NewsCard';
 
@@ -107,16 +107,16 @@ const LiveNewsSection: React.FC = () => {
                 </div>
                 <NewsCard article={article} />
                 {article.sourceUrl && (
-                  <a
-                    href={article.sourceUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                  <Link
+                    to={`/article/${article.id}`}
+                    state={{ article }}
                     className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity flex items-end justify-center pb-4"
+                    aria-label={`Read ${article.title} in LUTTERME`}
                   >
                     <span className="flex items-center gap-1 px-3 py-1.5 bg-ghana-black text-white rounded-lg text-sm font-medium">
-                      Read Full Article <ExternalLink className="w-3 h-3" />
+                      Read in LUTTERME <ChevronDown className="w-3 h-3 -rotate-90" />
                     </span>
-                  </a>
+                  </Link>
                 )}
               </div>
             ))}

@@ -1,15 +1,17 @@
 import React, { useState, useEffect } from 'react';
-import { useParams, Link } from 'react-router-dom';
+import { useParams, Link, useLocation } from 'react-router-dom';
 import { MOCK_COMMENTS } from '../constants';
 import Sidebar from '../components/Sidebar';
 import NewsCard from '../components/NewsCard';
 import BookmarkButton from '../components/BookmarkButton';
 import ArticleImage from '../components/ArticleImage';
+import RichContent from '../components/RichContent';
 import { generateArticleSummary } from '../services/geminiService';
-import { Clock, User, Share2, MessageCircle, Sparkles, Facebook, Twitter, ThumbsUp, Send, Volume2, StopCircle, Lock, AlertTriangle, Bookmark, MapPin, ExternalLink } from 'lucide-react';
-import { Comment } from '../types';
+import { Clock, User, Share2, MessageCircle, Sparkles, Facebook, Twitter, ThumbsUp, Send, Volume2, StopCircle, Lock, AlertTriangle, Bookmark, MapPin, ExternalLink, Copy, Check, Minus, Plus } from 'lucide-react';
+import { Article, Comment } from '../types';
 import { useAuth } from '../context/AuthContext';
 import { useArticles } from '../context/ArticleContext';
+import { useLiveNews } from '../context/LiveNewsContext';
 import { getArticleComments, saveArticleComments } from '../utils/commentStore';
 import { makeId } from '../utils/storage';
 import { formatArticleDate } from '../utils/dates';
@@ -21,16 +23,23 @@ const readTime = (content: string): string => {
 
 const ArticleDetail: React.FC = () => {
   const { id } = useParams<{ id: string }>();
-  const { articles, getArticle, publishedArticles } = useArticles();
+  const location = useLocation();
+  const { articles, getArticle, publishedArticles, addArticle } = useArticles();
+  const { liveArticles } = useLiveNews();
   const { user } = useAuth();
-  
-  // Try to get article
-  const article = getArticle(id || '');
-  
+
+  // Live/ticker stories may arrive through router state, or be found directly
+  // in the live feed, so every internal link opens a real in-app article.
+  const routedArticle = (location.state as { article?: Article } | null)?.article;
+  const liveArticle = liveArticles.find(item => item.id === id);
+  const article = getArticle(id || '') || routedArticle || liveArticle;
+
   const [summary, setSummary] = useState<string | null>(null);
   const [loadingSummary, setLoadingSummary] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
   const [isSpeaking, setIsSpeaking] = useState(false);
+  const [fontScale, setFontScale] = useState(1);
+  const [copied, setCopied] = useState(false);
 
   // Comment State
   const [comments, setComments] = useState<Comment[]>(() =>
@@ -41,6 +50,15 @@ const ArticleDetail: React.FC = () => {
   const relatedArticles = publishedArticles
     .filter(a => a.category === article?.category && a.id !== article?.id)
     .slice(0, 3);
+
+  // Make a routed live brief part of the local library so bookmarking,
+  // comments and related stories work exactly like any other article.
+  useEffect(() => {
+    const sourceArticle = routedArticle || liveArticle;
+    if (sourceArticle && !getArticle(sourceArticle.id)) {
+      addArticle(sourceArticle);
+    }
+  }, [routedArticle, liveArticle, addArticle, getArticle]);
 
   // Scroll Progress Listener
   useEffect(() => {
@@ -72,6 +90,15 @@ const ArticleDetail: React.FC = () => {
   if (!article) {
       return <div className="p-12 text-center">Article not found</div>;
   }
+
+  // Legacy imported stories stored plain text with attribution baked in.
+  // Keep the prose clean now that attribution has its own credit panel.
+  const plainBody = article.sourceName
+    ? article.content
+        .replace(/^Publisher syndication from[^\n]*\n+/, '')
+        .replace(/\n*Read the original report:\s*\S+\s*$/, '')
+        .trim()
+    : article.content;
 
   // Permission check for non-published articles
   const canView = article.status === 'published' || (user && (user.role === 'admin' || user.role === 'writer'));
@@ -123,6 +150,17 @@ const ArticleDetail: React.FC = () => {
         break;
     }
     window.open(url, '_blank', 'width=600,height=400');
+  };
+
+  const handleCopyLink = async () => {
+    try {
+      await navigator.clipboard.writeText(shareUrl);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 1800);
+    } catch {
+      // Clipboard can be unavailable in restricted contexts; the share buttons
+      // below still give readers a way to pass the in-app link along.
+    }
   };
 
   const handlePostComment = (e: React.FormEvent) => {
@@ -181,17 +219,40 @@ const ArticleDetail: React.FC = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
           <div className="lg:col-span-8 bg-white dark:bg-gray-900 p-0 lg:p-6 rounded-lg transition-colors">
             <div className="mb-6">
-              <div className="flex justify-between items-start">
+              <div className="flex flex-wrap items-start justify-between gap-3">
                   <Link to={`/category/${article.category.toLowerCase()}`} className={`text-sm font-bold uppercase mb-2 inline-block px-2 py-0.5 rounded-lg ${article.category === 'News' ? 'bg-red-50 text-ghana-red dark:bg-red-900/20 dark:text-red-400' : article.category === 'Sports' ? 'bg-green-50 text-ghana-green dark:bg-green-900/20 dark:text-green-400' : article.category === 'Business' ? 'bg-yellow-50 text-yellow-700 dark:bg-yellow-900/20 dark:text-yellow-400' : article.category === 'Technology' ? 'bg-purple-50 text-purple-600 dark:bg-purple-900/20 dark:text-purple-400' : article.category === 'Entertainment' ? 'bg-pink-50 text-pink-600 dark:bg-pink-900/20 dark:text-pink-400' : 'bg-teal-50 text-teal-600 dark:bg-teal-900/20 dark:text-teal-400'}`}>
                       {article.category}
                   </Link>
-                  <button 
-                    onClick={toggleSpeech}
-                    className="flex items-center gap-2 text-sm font-medium text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 bg-gray-100 dark:bg-gray-800 px-3 py-1 rounded-full transition-colors"
-                  >
-                    {isSpeaking ? <StopCircle className="w-4 h-4 text-red-500" /> : <Volume2 className="w-4 h-4" />}
-                    {isSpeaking ? 'Stop Listening' : 'Listen'}
-                  </button>
+                  <div className="flex items-center gap-2">
+                    <div className="flex items-center rounded-full bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300" aria-label="Text size controls">
+                      <button
+                        type="button"
+                        onClick={() => setFontScale(scale => Math.max(0.9, Number((scale - 0.1).toFixed(2))))}
+                        className="p-1.5 rounded-l-full hover:bg-white dark:hover:bg-gray-700 transition-colors"
+                        aria-label="Decrease text size"
+                        title="Smaller text"
+                      >
+                        <Minus className="w-3.5 h-3.5" />
+                      </button>
+                      <span className="px-1 text-xs font-bold tabular-nums">Aa</span>
+                      <button
+                        type="button"
+                        onClick={() => setFontScale(scale => Math.min(1.4, Number((scale + 0.1).toFixed(2))))}
+                        className="p-1.5 rounded-r-full hover:bg-white dark:hover:bg-gray-700 transition-colors"
+                        aria-label="Increase text size"
+                        title="Larger text"
+                      >
+                        <Plus className="w-3.5 h-3.5" />
+                      </button>
+                    </div>
+                    <button 
+                      onClick={toggleSpeech}
+                      className="flex items-center gap-2 text-sm font-medium text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 bg-gray-100 dark:bg-gray-800 px-3 py-1 rounded-full transition-colors"
+                    >
+                      {isSpeaking ? <StopCircle className="w-4 h-4 text-red-500" /> : <Volume2 className="w-4 h-4" />}
+                      {isSpeaking ? 'Stop Listening' : 'Listen'}
+                    </button>
+                  </div>
               </div>
                <h1 className="text-3xl md:text-4xl font-black text-gray-900 dark:text-white mb-4 leading-tight">
                   {article.title}
@@ -262,9 +323,20 @@ const ArticleDetail: React.FC = () => {
                )}
             </div>
 
-            <div className="prose prose-lg dark:prose-invert max-w-none text-gray-800 dark:text-gray-300 mb-10">
-               <p className="font-semibold text-xl mb-4 text-gray-600 dark:text-gray-200">{article.excerpt}</p>
-               <div className="whitespace-pre-line">{article.content}</div>
+            <div
+               className="prose prose-lg dark:prose-invert max-w-none text-gray-800 dark:text-gray-300 mb-10"
+               style={{ fontSize: `${fontScale}rem` }}
+             >
+               <p className="font-semibold text-xl mb-6 text-gray-600 dark:text-gray-200">{article.excerpt}</p>
+               {article.bodyHtml ? (
+                 <RichContent
+                   html={article.bodyHtml}
+                   category={article.category}
+                   seed={article.id}
+                 />
+               ) : (
+                 <div className="whitespace-pre-line">{plainBody}</div>
+               )}
              </div>
 
              {article.sourceName && (
@@ -277,7 +349,7 @@ const ArticleDetail: React.FC = () => {
                                 <p className="text-sm font-bold text-gray-900 dark:text-white">Reported by {article.sourceName}</p>
                              </div>
                          <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
-                            LUTTERME is crediting the original outlet. This is not LUTTERME original reporting; read the source for full context.
+                            LUTTERME is crediting the original outlet; this is not LUTTERME original reporting. The full story is ready to read right here in the app.
                          </p>
                       </div>
                    </div>
@@ -286,9 +358,9 @@ const ArticleDetail: React.FC = () => {
                          href={article.sourceUrl}
                          target="_blank"
                          rel="noopener noreferrer"
-                         className="inline-flex items-center gap-1 text-sm font-semibold text-ghana-red hover:underline whitespace-nowrap"
+                         className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-gray-500 underline decoration-gray-300 underline-offset-2 transition-colors hover:text-ghana-red dark:text-gray-400 dark:decoration-gray-600"
                       >
-                         Read original <ExternalLink className="w-3 h-3" />
+                         Original source <ExternalLink className="w-3 h-3" />
                       </a>
                    )}
                 </div>
@@ -297,28 +369,36 @@ const ArticleDetail: React.FC = () => {
             <div className="flex flex-col sm:flex-row items-center justify-between pt-6 border-t border-gray-100 dark:border-gray-800 mt-8 gap-4 mb-12">
                <div className="flex items-center gap-4">
                  <span className="font-bold text-gray-700 dark:text-gray-300 flex items-center gap-2">
-                     <Share2 className="w-5 h-5" /> Share this story:
+                     <Share2 className="w-5 h-5" /> Keep this story on LUTTERME
                  </span>
                </div>
                <div className="flex flex-wrap gap-3 items-center">
                    <BookmarkButton articleId={article.id} />
+                   <button
+                      type="button"
+                      onClick={handleCopyLink}
+                      className="flex items-center gap-2 px-4 py-2 rounded-full bg-ghana-red text-white hover:bg-red-700 transition-colors text-sm font-semibold"
+                   >
+                      {copied ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
+                      {copied ? 'Link copied' : 'Copy in-app link'}
+                   </button>
                    <button 
                       onClick={() => handleShare('facebook')}
-                      className="flex items-center gap-2 px-4 py-2 rounded-full bg-[#1877F2] text-white hover:bg-[#166fe5] transition-colors text-sm font-medium"
+                      className="flex items-center gap-2 px-3 py-2 rounded-full border border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors text-xs font-medium"
                    >
-                      <Facebook className="w-4 h-4 fill-current" /> Facebook
+                      <Facebook className="w-3.5 h-3.5 fill-current" /> Facebook
                    </button>
                    <button 
                       onClick={() => handleShare('twitter')}
-                      className="flex items-center gap-2 px-4 py-2 rounded-full bg-[#1DA1F2] text-white hover:bg-[#1a91da] transition-colors text-sm font-medium"
+                      className="flex items-center gap-2 px-3 py-2 rounded-full border border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors text-xs font-medium"
                    >
-                      <Twitter className="w-4 h-4 fill-current" /> Twitter
+                      <Twitter className="w-3.5 h-3.5 fill-current" /> Twitter
                    </button>
                    <button 
                       onClick={() => handleShare('whatsapp')}
-                      className="flex items-center gap-2 px-4 py-2 rounded-full bg-[#25D366] text-white hover:bg-[#20bd5a] transition-colors text-sm font-medium"
+                      className="flex items-center gap-2 px-3 py-2 rounded-full border border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors text-xs font-medium"
                    >
-                      <MessageCircle className="w-4 h-4 fill-current" /> WhatsApp
+                      <MessageCircle className="w-3.5 h-3.5 fill-current" /> WhatsApp
                    </button>
                </div>
             </div>

@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { useLiveNews } from '../context/LiveNewsContext';
-import { RefreshCw, Clock, ExternalLink, ChevronDown, Loader2, AlertCircle, Search, ArrowLeft } from 'lucide-react';
+import { RefreshCw, Clock, ChevronDown, Loader2, AlertCircle, Search, ArrowLeft } from 'lucide-react';
 import { Category } from '../types';
 import { formatArticleDate } from '../utils/dates';
 import ArticleImage from '../components/ArticleImage';
@@ -199,14 +199,13 @@ const LiveNewsPage: React.FC = () => {
                           {article.author} | {formatArticleDate(article.publishedAt)}
                         </div>
                         {article.sourceUrl && (
-                          <a
-                            href={article.sourceUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
+                          <Link
+                            to={`/article/${article.id}`}
+                            state={{ article }}
                             className="flex items-center gap-1 text-sm font-medium text-ghana-red hover:underline"
                           >
-                            Read <ExternalLink className="w-3 h-3" />
-                          </a>
+                            Read in LUTTERME <ChevronDown className="w-3 h-3 -rotate-90" />
+                          </Link>
                         )}
                       </div>
                     </div>

@@ -179,6 +179,7 @@ export const transformToArticle = (
     title: parsed.title,
     excerpt: excerpt || `Read the latest report from ${outlet}.`,
     content: description || parsed.title,
+    bodyHtml: news.description ? `<p>${news.description}</p>` : undefined,
     category,
     author: outlet,
     authorId: `source-${hashId(outlet)}`,

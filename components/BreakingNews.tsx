@@ -1,9 +1,9 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import { Link } from 'react-router-dom';
 import {
   AlertCircle,
   ChevronLeft,
   ChevronRight,
-  ExternalLink,
   List,
   Pause,
   Play,
@@ -113,19 +113,14 @@ const BreakingNews: React.FC = () => {
         <div className="min-w-0 flex-1">
           {status === 'ready' && current ? (
             <div key={current.id} className="headline-enter flex items-center gap-2 min-w-0">
-              {current.sourceUrl ? (
-                <a
-                  href={current.sourceUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="truncate text-[13px] sm:text-sm font-medium text-white hover:text-ghana-yellow transition-colors focus:outline-none"
-                  title={`${current.title} — read original report`}
-                >
-                  {current.title}
-                </a>
-              ) : (
-                <span className="truncate text-[13px] sm:text-sm font-medium">{current.title}</span>
-              )}
+              <Link
+                to={`/article/${current.id}`}
+                state={{ article: current }}
+                className="truncate text-[13px] sm:text-sm font-medium text-white hover:text-ghana-yellow transition-colors focus:outline-none"
+                title={`${current.title} — read in LUTTERME`}
+              >
+                {current.title}
+              </Link>
               <span className="hidden md:inline text-[11px] text-white/70 shrink-0">
                 via {sourceLabel}
               </span>
@@ -221,10 +216,9 @@ const BreakingNews: React.FC = () => {
             <ol className="grid gap-2 md:grid-cols-2">
               {items.map((item, itemIndex) => (
                 <li key={item.id}>
-                  <a
-                    href={item.sourceUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                  <Link
+                    to={`/article/${item.id}`}
+                    state={{ article: item }}
                     className={`flex items-start gap-2 rounded-lg px-3 py-2 text-sm hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors ${
                       itemIndex === index ? 'bg-red-50 dark:bg-red-900/20 font-semibold' : ''
                     }`}
@@ -233,8 +227,8 @@ const BreakingNews: React.FC = () => {
                       {String(itemIndex + 1).padStart(2, '0')}
                     </span>
                     <span className="flex-1 leading-snug">{item.title}</span>
-                    <ExternalLink className="w-3.5 h-3.5 text-gray-400 shrink-0 mt-0.5" />
-                  </a>
+                    <ChevronRight className="w-3.5 h-3.5 text-gray-400 shrink-0 mt-0.5" />
+                  </Link>
                 </li>
               ))}
             </ol>
