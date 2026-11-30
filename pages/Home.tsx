@@ -10,12 +10,12 @@ import { Play, TrendingUp, Eye, Clock } from 'lucide-react';
 import { Link, useParams } from 'react-router-dom';
 
 const categoryImage: Record<string, string> = {
-  [Category.News]: '/assets/category-news.svg',
-  [Category.Sports]: '/assets/category-sports.svg',
-  [Category.Business]: '/assets/category-business.svg',
-  [Category.Tech]: '/assets/category-tech.svg',
-  [Category.Entertainment]: '/assets/category-entertainment.svg',
-  [Category.Lifestyle]: '/assets/category-lifestyle.svg',
+  [Category.News]: `${import.meta.env.BASE_URL}assets/category-news.svg`,
+  [Category.Sports]: `${import.meta.env.BASE_URL}assets/category-sports.svg`,
+  [Category.Business]: `${import.meta.env.BASE_URL}assets/category-business.svg`,
+  [Category.Tech]: `${import.meta.env.BASE_URL}assets/category-tech.svg`,
+  [Category.Entertainment]: `${import.meta.env.BASE_URL}assets/category-entertainment.svg`,
+  [Category.Lifestyle]: `${import.meta.env.BASE_URL}assets/category-lifestyle.svg`,
 };
 
 const Home: React.FC = () => {
@@ -55,7 +55,7 @@ const Home: React.FC = () => {
       {!category && featured && (
         <section className="mb-10 relative rounded-2xl overflow-hidden border border-gray-200 dark:border-gray-800 shadow-xl group cursor-pointer" onClick={() => {}}>
           <div className="absolute inset-0 z-0">
-            <img src="/assets/hero-banner.svg" alt="LUTTERME hero" className="w-full h-full object-cover opacity-60 group-hover:opacity-100 transition-opacity duration-700" />
+            <img src={`${import.meta.env.BASE_URL}assets/hero-banner.svg`} alt="LUTTERME hero" className="w-full h-full object-cover opacity-60 group-hover:opacity-100 transition-opacity duration-700" />
             <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent" />
           </div>
           <div className="relative z-10 absolute bottom-0 left-0 p-8 md:p-12 w-full">
