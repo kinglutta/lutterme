@@ -136,7 +136,7 @@ const Header: React.FC = () => {
         {/* Desktop Nav */}
         <nav className="hidden md:flex space-x-6 font-semibold text-gray-700 dark:text-gray-300 items-center">
           <Link to="/" className="hover:text-ghana-red dark:hover:text-ghana-yellow transition-colors">Home</Link>
-          {Object.values(Category).slice(0, 4).map((cat) => (
+          {[Category.News, Category.World, Category.Sports, Category.Business].map((cat) => (
             <Link key={cat} to={`/category/${cat.toLowerCase()}`} className="hover:text-ghana-red dark:hover:text-ghana-yellow transition-colors">
               {cat}
             </Link>

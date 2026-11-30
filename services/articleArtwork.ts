@@ -50,6 +50,12 @@ const palettes: Record<Category, Palette> = {
     glow: '#f472b6',
     label: 'LIFESTYLE',
   },
+  [Category.World]: {
+    base: '#06121f',
+    accent: '#2563eb',
+    glow: '#38bdf8',
+    label: 'WORLD WIRE',
+  },
 };
 
 const hashSeed = (value: string): number => {
@@ -121,4 +127,5 @@ export const categoryArtwork: Record<Category, string> = {
   [Category.Tech]: createAnimatedArtwork(Category.Tech, 'technology'),
   [Category.Entertainment]: createAnimatedArtwork(Category.Entertainment, 'entertainment'),
   [Category.Lifestyle]: createAnimatedArtwork(Category.Lifestyle, 'lifestyle'),
+  [Category.World]: createAnimatedArtwork(Category.World, 'world'),
 };

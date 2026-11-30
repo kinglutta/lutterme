@@ -4,7 +4,7 @@
 
 # LUTTERME — Ghana's Modern Pulse
 
-A React + TypeScript news and community app with a browser-based publisher AutoWire, live Ghana media, and local demo workspaces.
+A React + TypeScript news and community app with a browser-based publisher AutoWire for Ghana and world news, live Ghana media, and local demo workspaces.
 
 > **Note:** Authentication, article editing and forum activity are local demos stored in your browser. There is no backend; aside from the demo admin credential below, passwords are not verified or stored. The built-in Ghana-focused starter articles are editorial samples. Styling currently loads the Tailwind Play CDN at runtime, so the interface needs network access and the CDN should be replaced with a compiled stylesheet before production deployment.
 
@@ -65,7 +65,8 @@ Prerequisites: Node.js and npm.
 
    | Feature | Source |
    | --- | --- |
-   | Publisher AutoWire | 22 verified Ghana RSS feeds plus Bing News RSS discovery, via RSS2JSON |
+   | Publisher AutoWire | 22 Ghana + 7 world RSS feeds and 11 Bing News RSS discovery queries via RSS2JSON, plus Wikimedia current events |
+   | World desk backbone | Wikipedia Current Events via Wikimedia's keyless REST API |
    | Live headline ticker and live news feed | Bing News RSS via RSS2JSON |
    | Weather and forecast | Open-Meteo |
    | Exchange rates | exchangerate-api.com (open endpoint) |
@@ -87,7 +88,7 @@ Prerequisites: Node.js and npm.
 
 ## Publisher AutoWire
 
-AutoWire scans Ghana publisher RSS feeds and keyless Bing News discovery queries for every visitor while the app tab is open. It also runs a manual scan from the admin dashboard. Scans repeat every 10 minutes, with short client-side caching and in-flight request deduplication. Individual feed failures are skipped without blocking the rest of the scan; the status strip reports how many sources responded.
+AutoWire scans Ghana and world publisher RSS feeds, keyless Bing News discovery queries and Wikimedia's current-events API for every visitor while the app tab is open. It also runs a manual scan from the admin dashboard. Scans repeat every 10 minutes, with short client-side caching and in-flight request deduplication. Individual feed failures are skipped without blocking the rest of the scan; the status strip reports how many sources responded. World outlets configured are BBC World, Al Jazeera, DW World, France 24, UN News, Guardian World and The New York Times World. RSS2JSON's free bridge may rate-limit newly cached feeds, so Wikipedia Current Events via Wikimedia is the dependable World-desk backbone; world reports stay on the World desk, while Ghana feeds keep keyword-based category inference.
 
 New publisher items are **auto-published**, but they are always labelled as publisher syndication and carry:
 

@@ -20,7 +20,7 @@ const Sidebar: React.FC = () => {
       <div className="glass-strong rounded-xl p-5 border border-gray-200 dark:border-gray-800">
         <div className="flex items-center gap-2 mb-5 border-b border-gray-100 dark:border-gray-800 pb-2">
           <TrendingUp className="w-5 h-5 text-ghana-red" />
-          <h3 className="font-bold text-lg text-gray-900 dark:text-white uppercase tracking-wider text-xs">Trending in Ghana</h3>
+          <h3 className="font-bold text-lg text-gray-900 dark:text-white uppercase tracking-wider text-xs">Trending now</h3>
         </div>
         <div className="space-y-1">
           {trending.length > 0 ? (

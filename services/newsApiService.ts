@@ -3,8 +3,8 @@ import { matchesKeywords } from '../utils/keywords';
 import { categoryArtwork } from './articleArtwork';
 import { originalArticleUrl, sourceFromArticleUrl } from './newsLinkUtils';
 
-// Ghana headlines come from Bing News RSS, converted to JSON by RSS2JSON.
-// Both services are free and work from the browser without an API key.
+// Ghana and world headlines come from Bing News RSS, converted to JSON by
+// RSS2JSON. Both services are free and work from the browser without an API key.
 const RSS2JSON_URL = 'https://api.rss2json.com/v1/api.json';
 const PAGE_SIZE = 10;
 const CACHE_MS = 10 * 60 * 1000;
@@ -39,6 +39,7 @@ const categoryQueries: Record<Category, string> = {
   [Category.Tech]: 'Ghana technology startup',
   [Category.Entertainment]: 'Ghana entertainment music',
   [Category.Lifestyle]: 'Ghana health lifestyle',
+  [Category.World]: 'World news',
 };
 
 /** Generated artwork replaces unrelated stock placeholders for live headlines. */
@@ -50,6 +51,7 @@ const keywordCategories: Array<{ category: Category; words: string[] }> = [
   { category: Category.Tech, words: ['tech', 'startup', 'digital', 'ai', 'software', 'innovation', 'telecom'] },
   { category: Category.Entertainment, words: ['music', 'movie', 'film', 'celebrity', 'entertainment', 'artist'] },
   { category: Category.Lifestyle, words: ['health', 'education', 'lifestyle', 'travel', 'food', 'culture'] },
+  { category: Category.World, words: ['world', 'global', 'international', 'united nations', 'europe', 'africa', 'asia', 'americas', 'middle east'] },
 ];
 
 export const inferCategory = (text: string): Category => {
@@ -233,6 +235,29 @@ export const searchNews = async (query: string): Promise<NewsAPIArticle[]> => {
 };
 
 export const fetchBreakingNews = async (): Promise<NewsAPIArticle[]> => {
-  const items = await fetchItems(categoryQueries[Category.News], 5);
-  return toLiveArticles(items.slice(0, 5), Category.News);
+  // Mix Ghana and world headlines so both desks stay visible in the ticker.
+  // A failed query must not hide the other one.
+  const [ghanaResult, worldResult] = await Promise.allSettled([
+    fetchItems(categoryQueries[Category.News], 6),
+    fetchItems(categoryQueries[Category.World], 6),
+  ]);
+
+  const ghanaArticles = toLiveArticles(
+    ghanaResult.status === 'fulfilled' ? ghanaResult.value : [],
+    Category.News
+  );
+  const worldArticles = toLiveArticles(
+    worldResult.status === 'fulfilled' ? worldResult.value : [],
+    Category.World,
+    true
+  );
+
+  const mixed: NewsAPIArticle[] = [];
+  for (let i = 0; i < Math.max(ghanaArticles.length, worldArticles.length); i += 1) {
+    if (ghanaArticles[i]) mixed.push(ghanaArticles[i]);
+    if (worldArticles[i]) mixed.push(worldArticles[i]);
+  }
+
+  if (mixed.length === 0) throw new Error('No breaking headlines available.');
+  return mixed.slice(0, 8);
 };

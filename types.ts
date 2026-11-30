@@ -4,7 +4,8 @@ export enum Category {
   Entertainment = 'Entertainment',
   Business = 'Business',
   Lifestyle = 'Lifestyle',
-  Tech = 'Technology'
+  Tech = 'Technology',
+  World = 'World'
 }
 
 export type UserRole = 'admin' | 'writer' | 'user';

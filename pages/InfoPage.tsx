@@ -34,12 +34,12 @@ const copy: Record<InfoVariant, { title: string; subtitle: string; icon: React.R
 const sections: Record<InfoVariant, Array<{ heading: string; body: string }>> = {
   about: [
     {
-      heading: 'One place for Ghana news',
-      body: 'LUTTERME brings Ghana headlines, sports results, business updates, entertainment, community forums, live radio and live TV into a single reading experience. You can read every story, save it, listen to it and join the conversation without leaving the app.',
+      heading: 'One place for Ghana and world news',
+      body: 'LUTTERME brings Ghana headlines, credited world reports, sports results, business updates, entertainment, community forums, live radio and live TV into a single reading experience. You can read every story, save it, listen to it and join the conversation without leaving the app.',
     },
     {
       heading: 'Publisher AutoWire, with credit',
-      body: 'AutoWire scans verified Ghana publisher RSS feeds and keyless Bing News discovery queries. Publisher stories publish instantly with the outlet name, a clear “not LUTTERME original reporting” notice and a copyable original-source URL. LUTTERME never claims to have reported them.',
+      body: 'AutoWire scans verified Ghana and world publisher RSS feeds and keyless Bing News discovery queries. Publisher stories publish instantly with the outlet name, a clear “not LUTTERME original reporting” notice and a copyable original-source URL. LUTTERME never claims to have reported them.',
     },
     {
       heading: 'Made for readers first',
@@ -89,7 +89,7 @@ const sections: Record<InfoVariant, Array<{ heading: string; body: string }>> = 
   sources: [
     {
       heading: 'Headlines & publisher feeds',
-      body: '22 verified Ghana publisher RSS feeds plus 8 Bing News discovery queries, retrieved through the free RSS2JSON bridge. Outlet names remain attached to every imported brief.',
+      body: '22 verified Ghana publisher RSS feeds, 7 world publisher feeds and 11 Bing News discovery queries, retrieved through the free RSS2JSON bridge. Wikipedia Current Events via Wikimedia’s keyless API backs the World desk when a publisher feed is rate-limited. Outlet names remain attached to every imported brief.',
     },
     {
       heading: 'Live media directories',
@@ -109,6 +109,8 @@ const sections: Record<InfoVariant, Array<{ heading: string; body: string }>> = 
 const sourceNotes = [
   ['RSS2JSON + Bing News', 'Publisher headlines and discovery'],
   ['Ghana publisher RSS feeds', '22 credited outlets across news, sport, business and technology'],
+  ['World publisher RSS feeds', 'BBC World, Al Jazeera, DW, France 24, UN News, Guardian World and The New York Times World'],
+  ['Wikimedia REST API', 'Wikipedia Current Events briefs for the World desk'],
   ['Radio Browser', 'Community radio directory metadata'],
   ['IPTV-org', 'Public Ghana TV stream directory'],
   ['Ghana NCA', 'Authorised FM/TV register counts (Q2 2026)'],

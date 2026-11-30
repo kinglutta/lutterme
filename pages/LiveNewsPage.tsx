@@ -62,6 +62,7 @@ const LiveNewsPage: React.FC = () => {
   const categories = [
     { label: 'All', value: null },
     { label: 'News', value: Category.News },
+    { label: 'World', value: Category.World },
     { label: 'Sports', value: Category.Sports },
     { label: 'Business', value: Category.Business },
     { label: 'Tech', value: Category.Tech },
@@ -88,7 +89,7 @@ const LiveNewsPage: React.FC = () => {
               </div>
             </div>
             <p className="text-gray-600 dark:text-gray-400">
-              Headlines about Ghana via Bing News and publisher RSS
+              Headlines from Ghana and around the world via Bing News and publisher RSS
               {lastUpdated && (
                 <span className="ml-2 text-xs flex items-center gap-1 inline-flex">
                   <Clock className="w-3 h-3" /> Last updated: {formatLastUpdated()}

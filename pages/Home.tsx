@@ -16,6 +16,7 @@ const categoryImage: Record<string, string> = {
   [Category.Tech]: `${import.meta.env.BASE_URL}assets/category-tech.svg`,
   [Category.Entertainment]: `${import.meta.env.BASE_URL}assets/category-entertainment.svg`,
   [Category.Lifestyle]: `${import.meta.env.BASE_URL}assets/category-lifestyle.svg`,
+  [Category.World]: `${import.meta.env.BASE_URL}assets/category-world.svg`,
 };
 
 const Home: React.FC = () => {
@@ -157,10 +158,10 @@ const Home: React.FC = () => {
           {/* Category Sections - Only on Homepage */}
           {!category && (
             <div className="space-y-10">
-              {[Category.Sports, Category.Entertainment].map((cat) => (
+              {[Category.World, Category.Sports, Category.Entertainment].map((cat) => (
                 <div key={cat} className="animate-fade-in" style={{ animationDelay: '300ms' }}>
                   <h2 className="text-xl font-bold border-b border-gray-200 dark:border-gray-800 pb-2 mb-6 flex justify-between items-center">
-                    <span className={`${cat === Category.Sports ? 'text-ghana-green dark:text-green-500' : 'text-purple-600 dark:text-purple-400'}`}>{cat}</span>
+                    <span className={`${cat === Category.World ? 'text-blue-600 dark:text-blue-400' : cat === Category.Sports ? 'text-ghana-green dark:text-green-500' : 'text-purple-600 dark:text-purple-400'}`}>{cat}</span>
                     <Link to={`/category/${cat.toLowerCase()}`} className="text-xs font-bold text-gray-500 dark:text-gray-400 hover:text-black dark:hover:text-white uppercase tracking-wider">
                       More {cat} &rarr;
                     </Link>

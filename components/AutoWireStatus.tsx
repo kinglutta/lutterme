@@ -29,7 +29,7 @@ const AutoWireStatus: React.FC = () => {
               </span>
             </div>
             <p className="mt-1 text-sm text-gray-700 dark:text-gray-300">
-              Ghana outlets are scanned automatically and new reports publish instantly with the outlet named and an original-source link.
+              Ghana and world outlets are scanned automatically and new reports publish instantly with the outlet named and an original-source link.
             </p>
             <p className="mt-1 text-xs text-gray-500 dark:text-gray-400">
               {lastPublisherImportAt

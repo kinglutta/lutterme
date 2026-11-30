@@ -9,10 +9,11 @@ import {
 } from './newsApiService';
 import { createAnimatedArtwork } from './articleArtwork';
 import { originalArticleUrl, sourceFromArticleUrl } from './newsLinkUtils';
+import { fetchWikimediaHeadlines } from './wikimediaFeedService';
 
 /**
- * LUTTERME AutoWire scans public Ghana RSS feeds and Bing News discovery
- * queries through the free RSS2JSON bridge. Items are published immediately,
+ * LUTTERME AutoWire scans public Ghana and world RSS feeds and Bing News
+ * discovery queries through the free RSS2JSON bridge. Items are published immediately,
  * but always carry the originating outlet's name and a link to the original
  * report. LUTTERME never presents these as its own reporting.
  */
@@ -88,6 +89,13 @@ export const PUBLISHER_FEEDS: PublisherFeed[] = [
   { name: 'Ghana News Prime', url: 'https://ghananewsprime.com/feed/', homepage: 'https://ghananewsprime.com/', defaultCategory: Category.News },
   { name: 'Success Africa', url: 'https://successafrica.info/feed/', homepage: 'https://successafrica.info/', defaultCategory: Category.News },
   { name: 'My News Ghana', url: 'https://mynewsghana.net/feed', homepage: 'https://mynewsghana.net/', defaultCategory: Category.News },
+  { name: 'BBC World', url: 'https://feeds.bbci.co.uk/news/world/rss.xml', homepage: 'https://www.bbc.com/news/world', defaultCategory: Category.World },
+  { name: 'Al Jazeera', url: 'https://www.aljazeera.com/xml/rss/all.xml', homepage: 'https://www.aljazeera.com/', defaultCategory: Category.World },
+  { name: 'DW World', url: 'https://rss.dw.com/rdf/rss-en-world', homepage: 'https://www.dw.com/en/world/t-18213328', defaultCategory: Category.World },
+  { name: 'France 24', url: 'https://www.france24.com/en/rss', homepage: 'https://www.france24.com/en/', defaultCategory: Category.World },
+  { name: 'UN News', url: 'https://news.un.org/feed/subscribe/en/news/all/rss.xml', homepage: 'https://news.un.org/en/', defaultCategory: Category.World },
+  { name: 'Guardian World', url: 'https://www.theguardian.com/world/rss', homepage: 'https://www.theguardian.com/world', defaultCategory: Category.World },
+  { name: 'The New York Times World', url: 'https://rss.nytimes.com/services/xml/rss/nyt/World.xml', homepage: 'https://www.nytimes.com/section/world', defaultCategory: Category.World },
 ];
 
 /** Bing News RSS discovers outlets whose own feeds are blocked or unavailable. */
@@ -100,6 +108,9 @@ export const DISCOVERY_QUERIES: DiscoveryQuery[] = [
   { label: 'Ghana health', query: 'Ghana health', defaultCategory: Category.Lifestyle },
   { label: 'Ghana education', query: 'Ghana education', defaultCategory: Category.Lifestyle },
   { label: 'Ghana entertainment', query: 'Ghana entertainment music', defaultCategory: Category.Entertainment },
+  { label: 'World headlines', query: 'World news', defaultCategory: Category.World },
+  { label: 'Africa headlines', query: 'Africa world news', defaultCategory: Category.World },
+  { label: 'Europe headlines', query: 'Europe world news', defaultCategory: Category.World },
 ];
 
 const discoveryRssUrl = (query: string): string =>
@@ -218,7 +229,14 @@ const toArticle = (
   const body = cleanText(rawBody);
   const categories = Array.isArray(item.categories) ? item.categories.join(' ') : '';
   const inferred = inferCategory(`${title} ${description} ${categories}`);
-  const category = inferred === Category.News ? defaultCategory : inferred;
+  // World-desk feeds stay on the World desk even when a headline mentions
+  // business or health; Ghana feeds keep their existing keyword inference.
+  const category =
+    defaultCategory === Category.World
+      ? Category.World
+      : inferred === Category.News
+        ? defaultCategory
+        : inferred;
   const publishedAt = toIsoPublishedAt(item.pubDate) || new Date().toISOString();
   const image = firstImage(item);
 
@@ -276,14 +294,17 @@ const runBatch = async <T,>(
 };
 
 /**
- * Scans named publisher feeds and Bing News discovery queries. Partial
- * failures are normal on the free bridge, so the scan returns a coverage count
- * and only throws when every source fails.
+ * Scans named publisher feeds, Bing News discovery queries and Wikimedia's
+ * current-events API. Partial failures are normal on the free bridge, so the
+ * scan returns a coverage count and only throws when every source fails.
  */
 export const fetchPublisherHeadlines = async (
   force = false
 ): Promise<PublisherScanResult> => {
   const collected: Article[] = [];
+  // Wikimedia's API is keyless and browser-friendly, so it backs the World
+  // desk when RSS2JSON has not cached a publisher feed yet.
+  const wikimediaPromise = fetchWikimediaHeadlines(force).catch(() => [] as Article[]);
 
   const addItems = (
     items: FeedItem[],
@@ -297,7 +318,7 @@ export const fetchPublisherHeadlines = async (
   const feedJobs = PUBLISHER_FEEDS.map(feed => () =>
     fetchItems(feed.name, feed.url, ITEMS_PER_FEED, force)
   );
-  const feedsSucceeded = await runBatch(feedJobs, (items, index) => {
+  const rssSucceeded = await runBatch(feedJobs, (items, index) => {
     const feed = PUBLISHER_FEEDS[index];
     addItems(items, feed.name, feed.defaultCategory, false);
   });
@@ -305,9 +326,13 @@ export const fetchPublisherHeadlines = async (
   const discoveryJobs = DISCOVERY_QUERIES.map(entry => () =>
     fetchItems(`discovery:${entry.label}`, discoveryRssUrl(entry.query), ITEMS_PER_DISCOVERY, force)
   );
-  const discoverySucceeded = await runBatch(discoveryJobs, items => {
-    addItems(items, 'Bing News', Category.News, true);
+  const discoverySucceeded = await runBatch(discoveryJobs, (items, index) => {
+    addItems(items, 'Bing News', DISCOVERY_QUERIES[index].defaultCategory, true);
   });
+
+  const wikimediaArticles = await wikimediaPromise;
+  collected.push(...wikimediaArticles);
+  const feedsSucceeded = rssSucceeded + (wikimediaArticles.length > 0 ? 1 : 0);
 
   if (feedsSucceeded + discoverySucceeded === 0) {
     throw new Error('Publisher feeds are temporarily unavailable.');
@@ -332,7 +357,7 @@ export const fetchPublisherHeadlines = async (
   return {
     articles: unique,
     feedsSucceeded,
-    feedsTotal: PUBLISHER_FEEDS.length,
+    feedsTotal: PUBLISHER_FEEDS.length + 1,
     discoverySucceeded,
     discoveryTotal: DISCOVERY_QUERIES.length,
   };

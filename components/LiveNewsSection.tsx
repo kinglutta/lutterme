@@ -26,6 +26,7 @@ const LiveNewsSection: React.FC = () => {
   const categories = [
     { label: 'All', value: null },
     { label: 'News', value: Category.News },
+    { label: 'World', value: Category.World },
     { label: 'Sports', value: Category.Sports },
     { label: 'Business', value: Category.Business },
     { label: 'Tech', value: Category.Tech },

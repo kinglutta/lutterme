@@ -524,7 +524,7 @@ const AdminDashboard: React.FC = () => {
                 </span>
               </div>
               <p className="text-sm text-blue-800 dark:text-blue-200/80 mt-1">
-                Scans 22 Ghana RSS feeds plus Bing News discovery every 10 minutes. New reports publish instantly with outlet credit, a generated artwork fallback, and a Read original link.
+                Scans 29 Ghana and world RSS feeds, Wikimedia Current Events and 11 Bing News discovery queries every 10 minutes. New reports publish instantly with outlet credit, a generated artwork fallback, and a copyable original-source link.
               </p>
               <div className="flex flex-wrap gap-x-4 gap-y-1 mt-2 text-xs text-blue-700 dark:text-blue-300">
                 {lastPublisherImportAt && (
