@@ -3,8 +3,8 @@ import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 
 export default defineConfig({
-  // Relative asset paths keep the hash-routed build working under subpaths.
-  base: './',
+  // GitHub Pages serves from /lutterme/ subdirectory, so use a rooted base path.
+  base: '/lutterme/',
   server: {
     port: 3000,
     host: '0.0.0.0',
