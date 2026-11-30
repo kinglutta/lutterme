@@ -344,6 +344,7 @@ export const ROADMAP_DATA: RoadmapItem[] = [
     status: 'in-progress',
     shipped: 'Q1 2027',
     highlights: [
+      'Capacitor native shell scaffolding with iOS and Android platform projects.',
       'Native runtime detection and responsive web-shell foundation for app store wrappers.',
       'Backend API client with VITE_-based base URL and local demo fallback.',
       'Push notification service with VAPID key support and graceful degradation.',
