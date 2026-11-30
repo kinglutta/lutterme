@@ -14,7 +14,7 @@ import { useAuth } from '../context/AuthContext';
 import { useArticles } from '../context/ArticleContext';
 import { useLiveNews } from '../context/LiveNewsContext';
 import { usePersonalization } from '../context/PersonalizationContext';
-import { getArticleComments, saveArticleComments } from '../utils/commentStore';
+import { getArticleComments, saveArticleComments, submitArticleComment } from '../utils/commentStore';
 import { makeId } from '../utils/storage';
 import { formatArticleDate } from '../utils/dates';
 
@@ -183,6 +183,9 @@ const ArticleDetail: React.FC = () => {
       return next;
     });
     setNewCommentText('');
+    // Phase 9 backend delivery: mirror new reader comments to the backend when
+    // a backend base URL is configured; local persistence is unchanged.
+    void submitArticleComment(article.id, newComment);
   };
 
   const handleLikeComment = (commentId: string) => {

@@ -1,4 +1,5 @@
 import { Comment } from '../types';
+import { isBackendEnabled, submitRemoteComment } from '../services/backendApi';
 import { readJSON, writeJSON } from './storage';
 
 const STORAGE_KEY = 'lutterme_comments';
@@ -19,6 +20,17 @@ export const saveArticleComments = (articleId: string, comments: Comment[]): voi
   const store = readStore();
   store[articleId] = comments;
   writeJSON(STORAGE_KEY, store);
+};
+
+/**
+ * Phase 9 backend delivery: publishes a new reader comment to the backend when
+ * a backend base URL is configured. Local saving stays unchanged, so the demo
+ * keeps working even when the backend is unreachable.
+ */
+export const submitArticleComment = async (articleId: string, comment: Comment): Promise<boolean> => {
+  if (!isBackendEnabled()) return true;
+  const saved = await submitRemoteComment(articleId, comment.text, comment.user);
+  return saved;
 };
 
 export const getCommentedArticleIds = (userId: string): string[] => {

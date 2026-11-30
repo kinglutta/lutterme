@@ -12,6 +12,7 @@ import { Article } from '../types';
 import { MOCK_ARTICLES } from '../constants';
 import { DESK_BRIEFS, DESK_BRIEFS_VERSION } from '../curated_briefs';
 import { fetchPublisherHeadlines } from '../services/publisherFeedService';
+import { isBackendEnabled, saveRemoteArticle, deleteRemoteArticle } from '../services/backendApi';
 import { readJSON, writeJSON } from '../utils/storage';
 
 interface ArticleContextType {
@@ -123,16 +124,27 @@ export const ArticleProvider: React.FC<{ children: ReactNode }> = ({ children })
 
   const addArticle = useCallback((article: Article) => {
     setArticles(prev => [article, ...prev.filter(item => item.id !== article.id)]);
+    // Phase 9 backend delivery: mirror local writes to the production backend
+    // when a backend base URL is configured. Falls back silently when unset.
+    if (isBackendEnabled()) {
+      void saveRemoteArticle(article);
+    }
   }, []);
 
   const updateArticle = useCallback((updatedArticle: Article) => {
     setArticles(prev =>
       prev.map(article => (article.id === updatedArticle.id ? updatedArticle : article))
     );
+    if (isBackendEnabled()) {
+      void saveRemoteArticle(updatedArticle);
+    }
   }, []);
 
   const deleteArticle = useCallback((id: string) => {
     setArticles(prev => prev.filter(article => article.id !== id));
+    if (isBackendEnabled()) {
+      void deleteRemoteArticle(id);
+    }
   }, []);
 
   const getArticle = useCallback(
