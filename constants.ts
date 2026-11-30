@@ -42,7 +42,7 @@ Understanding that Ghanaians have diverse media consumption habits, LUTTERME inc
 
 ## A Roadmap for the Future
 
-The platform's strategic roadmap is now upgraded and complete across its first eight delivery phases, with Phase 9 — Production Native Apps & Backend — beginning the next cycle. Delivery continues behind the local demo workspaces while the public roadmap reflects the current shipped scope.
+The platform's strategic roadmap is now upgraded and complete across its first eight delivery phases, with Phase 9 — Production Native Apps & Backend — beginning the next cycle and Phase 10 — Production Growth & Native Store Launch — preparing the following stage. Delivery continues behind the local demo workspaces while the public roadmap reflects the current shipped scope.
 
 ## Commitment to Accessibility
 
@@ -348,6 +348,20 @@ export const ROADMAP_DATA: RoadmapItem[] = [
       'Production authentication, articles, comments, forums and media storage.',
       'Push notifications, offline sync and reader analytics.',
       'Paid subscriptions and advertising operations at scale.',
+    ],
+  },
+  {
+    phase: 'Phase 10',
+    title: 'Production Growth & Native Store Launch',
+    description: 'Next delivery phase: launch the production native distribution, backend operations, paid reader experiences and publisher growth loops following the native/backend foundation.',
+    timeline: 'Q3 2027',
+    status: 'planned',
+    highlights: [
+      'Native iOS and Android store submissions and release pipelines.',
+      'Production backend hardening, migration completion and incident readiness.',
+      'Paid subscription and advertising operations at scale.',
+      'Publisher onboarding, licensing partnerships and growth analytics.',
+      'International localization and accessibility rollout.',
     ],
   },
 ];
