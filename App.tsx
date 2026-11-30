@@ -1,0 +1,109 @@
+import React, { lazy, Suspense } from 'react';
+import { HashRouter as Router, Routes, Route, Outlet, Navigate } from 'react-router-dom';
+import Header from './components/Header';
+import Footer from './components/Footer';
+import BreakingNews from './components/BreakingNews';
+import { AuthProvider } from './context/AuthContext';
+import { ArticleProvider } from './context/ArticleContext';
+import { ApplicationProvider } from './context/ApplicationContext';
+import { ForumProvider } from './context/ForumContext';
+import { BookmarkProvider } from './context/BookmarkContext';
+import { SearchProvider } from './context/SearchContext';
+import { LiveNewsProvider } from './context/LiveNewsContext';
+import { IPTVProvider } from './context/IPTVContext';
+import { StationsProvider } from './context/StationsContext';
+
+// Route-level code splitting keeps the initial bundle small.
+const Home = lazy(() => import('./pages/Home'));
+const SearchResults = lazy(() => import('./pages/SearchResults'));
+const ArticleDetail = lazy(() => import('./pages/ArticleDetail'));
+const Community = lazy(() => import('./pages/Community'));
+const Roadmap = lazy(() => import('./pages/Roadmap'));
+const SignIn = lazy(() => import('./pages/SignIn'));
+const SignUp = lazy(() => import('./pages/SignUp'));
+const Profile = lazy(() => import('./pages/Profile'));
+const SubmitStory = lazy(() => import('./pages/SubmitStory'));
+const AdminDashboard = lazy(() => import('./pages/AdminDashboard'));
+const WriterDashboard = lazy(() => import('./pages/WriterDashboard'));
+const ArticleEditor = lazy(() => import('./pages/ArticleEditor'));
+const LiveMedia = lazy(() => import('./pages/LiveMedia'));
+const LiveNewsPage = lazy(() => import('./pages/LiveNewsPage'));
+const SportsPage = lazy(() => import('./pages/SportsPage'));
+const WriterApplication = lazy(() => import('./pages/WriterApplication'));
+const TopicDetail = lazy(() => import('./pages/TopicDetail'));
+const NewTopic = lazy(() => import('./pages/NewTopic'));
+const Bookmarks = lazy(() => import('./pages/Bookmarks'));
+
+const Layout = () => {
+  return (
+    <div className="min-h-screen flex flex-col bg-gray-50 dark:bg-gray-950 transition-colors">
+      <BreakingNews />
+      <Header />
+      <main className="flex-grow">
+        <Suspense
+          fallback={
+            <div className="min-h-[40vh] flex items-center justify-center text-gray-500 dark:text-gray-400">
+              Loading…
+            </div>
+          }
+        >
+          <Outlet />
+        </Suspense>
+      </main>
+      <Footer />
+    </div>
+  );
+};
+
+const App: React.FC = () => {
+  return (
+    <AuthProvider>
+      <ArticleProvider>
+        <ApplicationProvider>
+          <ForumProvider>
+            <BookmarkProvider>
+              <SearchProvider>
+                <LiveNewsProvider>
+                  <IPTVProvider>
+                    <StationsProvider>
+                      <Router>
+                        <Routes>
+                          <Route path="/" element={<Layout />}>
+                            <Route index element={<Home />} />
+                            <Route path="search" element={<SearchResults />} />
+                            <Route path="article/:id" element={<ArticleDetail />} />
+                            <Route path="category/:category" element={<Home />} />
+                            <Route path="community" element={<Community />} />
+                            <Route path="community/new" element={<NewTopic />} />
+                            <Route path="community/topic/:id" element={<TopicDetail />} />
+                            <Route path="roadmap" element={<Roadmap />} />
+                            <Route path="live" element={<LiveMedia />} />
+                            <Route path="live-news" element={<LiveNewsPage />} />
+                            <Route path="sports" element={<SportsPage />} />
+                            <Route path="signin" element={<SignIn />} />
+                            <Route path="signup" element={<SignUp />} />
+                            <Route path="profile" element={<Profile />} />
+                            <Route path="bookmarks" element={<Bookmarks />} />
+                            <Route path="submit-story" element={<SubmitStory />} />
+                            <Route path="apply-writer" element={<WriterApplication />} />
+                            <Route path="admin" element={<AdminDashboard />} />
+                            <Route path="writer" element={<WriterDashboard />} />
+                            <Route path="admin/editor" element={<ArticleEditor />} />
+                            <Route path="admin/editor/:id" element={<ArticleEditor />} />
+                            <Route path="*" element={<Navigate to="/" replace />} />
+                          </Route>
+                        </Routes>
+                      </Router>
+                    </StationsProvider>
+                  </IPTVProvider>
+                </LiveNewsProvider>
+              </SearchProvider>
+            </BookmarkProvider>
+          </ForumProvider>
+        </ApplicationProvider>
+      </ArticleProvider>
+    </AuthProvider>
+  );
+};
+
+export default App;

@@ -1,0 +1,58 @@
+/* LUTTERME - Ghana's Modern Pulse */
+
+/* Custom animations */
+@keyframes headline-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.headline-enter {
+  animation: headline-in 500ms ease-out both;
+}
+
+.ticker-progress {
+  transition: width 100ms linear;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .headline-enter {
+    animation: none;
+  }
+
+  .ticker-progress {
+    display: none;
+  }
+}
+
+/* Hide scrollbar for horizontal scrolling areas */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Smooth transitions for theme switching */
+* {
+  transition-property: background-color, border-color;
+  transition-duration: 150ms;
+  transition-timing-function: ease-in-out;
+}
+
+/* Custom prose styling for article content */
+.prose {
+  line-height: 1.75;
+}
+
+/* Focus styles */
+:focus-visible {
+  outline: 2px solid #FCD116;
+  outline-offset: 2px;
+}
+
+/* Selection color */
+::selection {
+  background-color: #FCD116;
+  color: #000;
+}
