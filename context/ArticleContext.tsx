@@ -12,7 +12,12 @@ import { Article } from '../types';
 import { MOCK_ARTICLES } from '../constants';
 import { DESK_BRIEFS, DESK_BRIEFS_VERSION } from '../curated_briefs';
 import { fetchPublisherHeadlines } from '../services/publisherFeedService';
-import { isBackendEnabled, saveRemoteArticle, deleteRemoteArticle } from '../services/backendApi';
+import {
+  isBackendEnabled,
+  saveRemoteArticle,
+  deleteRemoteArticle,
+  fetchRemoteArticles,
+} from '../services/backendApi';
 import { readJSON, writeJSON } from '../utils/storage';
 
 interface ArticleContextType {
@@ -219,6 +224,37 @@ export const ArticleProvider: React.FC<{ children: ReactNode }> = ({ children })
       importInFlightRef.current = false;
       setIsImporting(false);
     }
+  }, []);
+
+  // Phase 9 backend delivery: hydrate the local library from the production
+  // backend when a backend base URL is configured. Without a backend the local
+  // demo library is used exactly as before.
+  useEffect(() => {
+    let cancelled = false;
+
+    if (!isBackendEnabled()) return;
+
+    const loadRemoteLibrary = async () => {
+      const remoteArticles = await fetchRemoteArticles();
+      if (cancelled || !remoteArticles) return;
+      const knownIds = new Set(articlesRef.current.map(article => article.id));
+      const knownTitles = new Set([
+        ...articlesRef.current.map(article => normalizeHeadline(article.title)),
+        ...DESK_BRIEFS.map(article => normalizeHeadline(article.title)),
+      ]);
+      const fresh = remoteArticles.filter(
+        article => !knownIds.has(article.id) && !knownTitles.has(normalizeHeadline(article.title))
+      );
+      if (fresh.length > 0) {
+        setArticles(prev => [...fresh, ...prev]);
+      }
+    };
+
+    void loadRemoteLibrary();
+
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   // AutoWire runs for every visitor while the app tab is open. New stories are
