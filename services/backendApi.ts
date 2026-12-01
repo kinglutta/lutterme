@@ -186,6 +186,24 @@ export const flushPendingBackendWrites = async (): Promise<number> => {
 /** Phase 10 backend ops: number of writes currently queued for offline recovery. */
 export const getPendingBackendWriteCount = (): number => pendingWrites.length;
 
+/** Phase 10 backend operations: unified ops status used by the admin dashboard. */
+export interface BackendOpsStatus {
+  enabled: boolean;
+  healthy: boolean;
+  pendingWrites: number;
+  migrationComplete: boolean;
+}
+
+/** Phase 10 backend operations: combined liveness + queue + migration status probe. */
+export const getBackendOpsStatus = async (): Promise<BackendOpsStatus> => {
+  const enabled = isBackendEnabled();
+  const healthy = enabled ? await checkBackendHealth() : false;
+  const pendingWrites = getPendingBackendWriteCount();
+  // Migration is considered complete once the backend is healthy and no writes are stranded.
+  const migrationComplete = enabled && healthy && pendingWrites === 0;
+  return { enabled, healthy, pendingWrites, migrationComplete };
+};
+
 /** Phase 10 backend operations: liveness probe for the production API. */
 export const checkBackendHealth = async (): Promise<boolean> => {
   const result = await backendRequest<{ status?: string }>(BACKEND_ENDPOINTS.health);

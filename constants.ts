@@ -371,7 +371,7 @@ export const ROADMAP_DATA: RoadmapItem[] = [
       'Push notification service with VAPID key support and graceful degradation.',
       'Offline backend write queue with flush recovery.',
       'Reader event tracking to the backend.',
-      'Backend operations hardening and migration completion.',
+      'Backend operations hardening and migration completion delivered: health check, bounded request timeout, offline write auto-flush and unified admin ops status.',
       'Paid subscription and advertising operations at scale.',
       'Publisher onboarding, licensing partnerships and growth analytics.',
       'International localization and accessibility rollout.',

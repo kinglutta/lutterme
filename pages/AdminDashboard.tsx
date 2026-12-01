@@ -34,7 +34,7 @@ import {
 } from '../types';
 import { formatArticleDate } from '../utils/dates';
 import ArticleImage from '../components/ArticleImage';
-import { checkBackendHealth, getPendingBackendWriteCount } from '../services/backendApi';
+import { getBackendOpsStatus } from '../services/backendApi';
 
 type DashboardTab = 'my' | 'pending' | 'published' | 'drafts' | 'all' | 'applications';
 type SortKey = 'newest' | 'oldest' | 'views' | 'title';
@@ -141,18 +141,20 @@ const AdminDashboard: React.FC = () => {
 
   const [backendHealth, setBackendHealth] = useState<'checking' | 'up' | 'down'>('checking');
   const [pendingBackendWrites, setPendingBackendWrites] = useState(0);
+  const [backendMigrationComplete, setBackendMigrationComplete] = useState<'checking' | true | false>('checking');
 
   useEffect(() => {
     if (user?.role !== 'admin') return;
     let active = true;
-    const checkBackend = async () => {
-      const isUp = await checkBackendHealth();
+    const checkBackendOps = async () => {
+      const status = await getBackendOpsStatus();
       if (active) {
-        setBackendHealth(isUp ? 'up' : 'down');
-        setPendingBackendWrites(getPendingBackendWriteCount());
+        setBackendHealth(status.healthy ? 'up' : 'down');
+        setPendingBackendWrites(status.pendingWrites);
+        setBackendMigrationComplete(status.migrationComplete ? true : false);
       }
     };
-    void checkBackend();
+    void checkBackendOps();
     return () => {
       active = false;
     };
@@ -564,6 +566,16 @@ const AdminDashboard: React.FC = () => {
                       <span className="text-amber-700 dark:text-amber-300 font-semibold">
                         {' · '}
                         {pendingBackendWrites} offline write{pendingBackendWrites === 1 ? '' : 's'} queued
+                      </span>
+                    )}
+                    {backendMigrationComplete === true && (
+                      <span className="text-emerald-700 dark:text-emerald-300 font-semibold ml-2">
+                        · Backend migration complete
+                      </span>
+                    )}
+                    {backendMigrationComplete === false && (
+                      <span className="text-amber-700 dark:text-amber-300 font-semibold ml-2">
+                        · Backend migration pending
                       </span>
                     )}
                   </span>
