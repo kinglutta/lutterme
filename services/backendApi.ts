@@ -32,15 +32,21 @@ interface BackendRequestResult<T> {
   error?: string;
 }
 
+/** Phase 10 backend operations: bounded request timeout so health checks never hang. */
+const BACKEND_TIMEOUT_MS = 8000;
+
 const backendRequest = async <T>(path: string, init: RequestInit = {}): Promise<BackendRequestResult<T>> => {
   if (!API_BASE_URL) {
     return { ok: false, status: 0, error: 'Backend not configured' };
   }
 
+  const controller = new AbortController();
+  const timeoutId = window.setTimeout(() => controller.abort(), BACKEND_TIMEOUT_MS);
   try {
     const response = await fetch(`${API_BASE_URL}${path}`, {
       ...init,
       headers: { 'Content-Type': 'application/json', ...(init.headers || {}) },
+      signal: controller.signal,
     });
     const rawBody = await response.text();
     let data: T | undefined;
@@ -58,6 +64,8 @@ const backendRequest = async <T>(path: string, init: RequestInit = {}): Promise<
   } catch (error) {
     console.warn('LUTTERME backend request failed:', error);
     return { ok: false, status: 0, error: 'Backend unreachable' };
+  } finally {
+    window.clearTimeout(timeoutId);
   }
 };
 
