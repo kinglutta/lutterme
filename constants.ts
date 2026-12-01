@@ -361,7 +361,7 @@ export const ROADMAP_DATA: RoadmapItem[] = [
     title: 'Production Growth & Native Store Launch',
     description: 'Next delivery phase: launch the production native distribution, backend operations, paid reader experiences and publisher growth loops following the native/backend foundation.',
     timeline: 'Q3 2027',
-    status: 'planned',
+    status: 'in-progress',
     highlights: [
       'Native iOS and Android store submissions and release pipelines.',
       'Production backend hardening, migration completion and incident readiness.',
