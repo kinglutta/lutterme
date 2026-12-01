@@ -365,6 +365,7 @@ export const ROADMAP_DATA: RoadmapItem[] = [
       'Native iOS and Android store submissions and release pipelines.',
       'Store launch metadata prepared for iOS and Android submissions.',
       'Android release build pipeline delivered via GitHub Actions for the Capacitor Android shell.',
+      'Native release signing config prepared (env-var based keystore, GitHub Actions secret wiring) and store submission documentation delivered.',
       'Backend API client with VITE_-based base URL and local demo fallback.',
       'Backend health check and admin dashboard operations status.',
       'Push notification service with VAPID key support and graceful degradation.',

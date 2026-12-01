@@ -22,10 +22,24 @@ android {
             ignoreAssetsPattern = '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
         }
     }
+    signingConfigs {
+        // Phase 10 native release signing: credentials are supplied through
+        // environment variables (never hardcoded). Set these in CI or locally
+        // before running a release build:
+        //   ANDROID_KEYSTORE, ANDROID_KEYSTORE_PASSWORD,
+        //   ANDROID_KEY_ALIAS, ANDROID_KEY_PASSWORD
+        release {
+            storeFile file(System.env.ANDROID_KEYSTORE ?: '')
+            storePassword System.env.ANDROID_KEYSTORE_PASSWORD ?: ''
+            keyAlias System.env.ANDROID_KEY_ALIAS ?: ''
+            keyPassword System.env.ANDROID_KEY_PASSWORD ?: ''
+        }
+    }
     buildTypes {
         release {
             minifyEnabled true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            signingConfig signingConfigs.release
         }
     }
 }
