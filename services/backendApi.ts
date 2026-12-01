@@ -18,6 +18,7 @@ export const BACKEND_ENDPOINTS = {
   comments: '/api/v1/comments',
   auth: '/api/v1/auth',
   analytics: '/api/v1/analytics',
+  health: '/api/v1/health',
 } as const;
 
 export const isBackendEnabled = (): boolean => Boolean(API_BASE_URL);
@@ -172,6 +173,12 @@ export const flushPendingBackendWrites = async (): Promise<number> => {
     else pendingWrites.push(write);
   }
   return recovered;
+};
+
+/** Phase 10 backend operations: liveness probe for the production API. */
+export const checkBackendHealth = async (): Promise<boolean> => {
+  const result = await backendRequest<{ status?: string }>(BACKEND_ENDPOINTS.health);
+  return result.ok;
 };
 
 /** Reads the published article library from the backend, or null when unavailable. */
