@@ -17,6 +17,7 @@ import {
   saveRemoteArticle,
   deleteRemoteArticle,
   fetchRemoteArticles,
+  flushPendingBackendWrites,
 } from '../services/backendApi';
 import { readJSON, writeJSON } from '../utils/storage';
 
@@ -251,6 +252,10 @@ export const ArticleProvider: React.FC<{ children: ReactNode }> = ({ children })
     };
 
     void loadRemoteLibrary();
+
+    // Phase 10 backend ops hardening: replay queued offline writes once the
+    // backend library load has been attempted so transient outages converge.
+    void flushPendingBackendWrites();
 
     return () => {
       cancelled = true;
