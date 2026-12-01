@@ -373,7 +373,7 @@ export const ROADMAP_DATA: RoadmapItem[] = [
       'Reader event tracking to the backend.',
       'Backend operations hardening and migration completion delivered: health check, bounded request timeout, offline write auto-flush and unified admin ops status.',
       'Paid subscription and advertising operations delivered: reader tiers (Free/Supporter/Premium), ad impression tracking, sponsor campaigns and admin ops panel.',
-      'Publisher onboarding, licensing partnerships and growth analytics.',
+      'Publisher onboarding, licensing partnerships and growth analytics delivered: publisher application/review workflow, source licence registry and reader-growth event tracking.',
       'International localization and accessibility rollout.',
     ],
   },

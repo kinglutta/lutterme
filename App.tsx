@@ -13,6 +13,7 @@ import { SearchProvider } from './context/SearchContext';
 import { LiveNewsProvider } from './context/LiveNewsContext';
 import { IPTVProvider } from './context/IPTVContext';
 import { StationsProvider } from './context/StationsContext';
+import { PublisherGrowthProvider } from './services/publisherGrowth';
 
 // Route-level code splitting keeps the initial bundle small.
 const Home = lazy(() => import('./pages/Home'));
@@ -64,7 +65,8 @@ const App: React.FC = () => {
       <ArticleProvider>
         <PersonalizationProvider>
           <ApplicationProvider>
-            <ForumProvider>
+            <PublisherGrowthProvider>
+              <ForumProvider>
               <BookmarkProvider>
                 <SearchProvider>
                   <LiveNewsProvider>
@@ -109,6 +111,7 @@ const App: React.FC = () => {
                 </SearchProvider>
               </BookmarkProvider>
             </ForumProvider>
+            </PublisherGrowthProvider>
           </ApplicationProvider>
         </PersonalizationProvider>
       </ArticleProvider>

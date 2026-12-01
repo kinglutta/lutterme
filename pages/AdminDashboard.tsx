@@ -46,6 +46,7 @@ import {
   isAdFree,
   SubscriptionTier,
 } from '../services/subscriptionOperations';
+import { usePublisherGrowth } from '../services/publisherGrowth';
 
 type DashboardTab = 'my' | 'pending' | 'published' | 'drafts' | 'all' | 'applications';
 type SortKey = 'newest' | 'oldest' | 'views' | 'title';
@@ -156,6 +157,19 @@ const AdminDashboard: React.FC = () => {
 
   const [subscriptionTier, setSubscriptionTier] = useState<SubscriptionTier>('free');
   const [adImpressions, setAdImpressions] = useState<Record<string, number>>({});
+
+  const {
+    publisherApplications,
+    reviewPublisherApplication,
+    getPendingPublisherApplications,
+    publisherLicenses,
+    grantPublisherLicense,
+    revokePublisherLicense,
+    getActivePublisherLicenses,
+    growthEvents,
+    recordGrowthEvent,
+    getGrowthEventCounts,
+  } = usePublisherGrowth();
 
   useEffect(() => {
     if (user?.role !== 'admin') return;
@@ -691,6 +705,167 @@ const AdminDashboard: React.FC = () => {
                   </div>
                 ))}
               </div>
+            </div>
+          </section>
+        )}
+
+        {/* Publisher onboarding, licensing & growth analytics */}
+        {isAdmin && (
+          <section className="bg-indigo-50 dark:bg-indigo-900/20 border border-indigo-200 dark:border-indigo-800 rounded-xl p-4 mb-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-4 w-full">
+              <div className="flex flex-col gap-2">
+                <div className="flex items-center gap-2">
+                  <p className="font-semibold text-indigo-900 dark:text-indigo-100">
+                    Publisher onboarding & growth
+                  </p>
+                  <span className="text-[10px] px-1.5 py-0.5 rounded-full bg-indigo-600 text-white font-bold">
+                    {getPendingPublisherApplications().length} pending
+                  </span>
+                </div>
+                <p className="text-sm text-indigo-800 dark:text-indigo-200/80 mt-1">
+                  Review publisher applications, manage source licences and track reader-growth signals.
+                </p>
+              </div>
+              <div className="grid grid-cols-3 gap-2 text-xs w-full">
+                <div className="px-2 py-1.5 rounded bg-white dark:bg-gray-800 border border-indigo-200 dark:border-indigo-700">
+                  <div className="flex justify-between">
+                    <span className="text-indigo-700 dark:text-indigo-400 font-medium">Pending applications</span>
+                    <span className="font-mono">{getPendingPublisherApplications().length}</span>
+                  </div>
+                </div>
+                <div className="px-2 py-1.5 rounded bg-white dark:bg-gray-800 border border-indigo-200 dark:border-indigo-700">
+                  <div className="flex justify-between">
+                    <span className="text-indigo-700 dark:text-indigo-400 font-medium">Active licences</span>
+                    <span className="font-mono">{getActivePublisherLicenses().length}</span>
+                  </div>
+                </div>
+                <div className="px-2 py-1.5 rounded bg-white dark:bg-gray-800 border border-indigo-200 dark:border-indigo-700">
+                  <div className="flex justify-between">
+                    <span className="text-indigo-700 dark:text-indigo-400 font-medium">Growth events</span>
+                    <span className="font-mono">{growthEvents.length}</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div className="w-full lg:w-auto mt-4 lg:mt-0 flex flex-wrap gap-2">
+              <button
+                type="button"
+                onClick={() => recordGrowthEvent('reader-signup')}
+                className="text-xs px-3 py-1 rounded bg-indigo-100 text-indigo-700 dark:bg-indigo-900/30 dark:text-indigo-300 hover:bg-indigo-200 dark:hover:bg-indigo-800"
+              >
+                Record reader signup
+              </button>
+              <button
+                type="button"
+                onClick={() => recordGrowthEvent('article-view')}
+                className="text-xs px-3 py-1 rounded bg-indigo-100 text-indigo-700 dark:bg-indigo-900/30 dark:text-indigo-300 hover:bg-indigo-200 dark:hover:bg-indigo-800"
+              >
+                Record article view
+              </button>
+              <button
+                type="button"
+                onClick={() => recordGrowthEvent('app-install')}
+                className="text-xs px-3 px-1 rounded bg-indigo-100 text-indigo-700 dark:bg-indigo-900/30 dark:text-indigo-300 hover:bg-indigo-200 dark:hover:bg-indigo-800"
+              >
+                Record app install
+              </button>
+            </div>
+            <div className="w-full mt-4 lg:mt-0 overflow-x-auto">
+              <table className="w-full text-sm border-collapse">
+                <thead>
+                  <tr className="border-b border-indigo-200 dark:border-indigo-700">
+                    <th className="text-left pb-2 text-xs font-semibold text-indigo-700 dark:text-indigo-300">
+                      Outlet
+                    </th>
+                    <th className="text-left pb-2 text-xs font-semibold text-indigo-700 dark:text-indigo-300">
+                      Status
+                    </th>
+                    <th className="text-left pb-2 text-xs font-semibold text-indigo-700 dark:text-indigo-300">
+                      Licence
+                    </th>
+                    <th className="text-right pb-2 text-xs font-semibold text-indigo-700 dark:text-indigo-300">
+                      Action
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {publisherApplications.map(application => {
+                    const license = publisherLicenses.find(
+                      l => l.feedUrl === application.feedUrl && l.active
+                    );
+                    return (
+                      <tr
+                        key={application.id}
+                        className="border-b border-indigo-100 dark:border-indigo-800/40"
+                      >
+                        <td className="py-2">
+                          <div className="font-medium">{application.outletName}</div>
+                          <div className="text-xs text-indigo-600 dark:text-indigo-400">
+                            {application.feedUrl}
+                          </div>
+                        </td>
+                        <td className="py-2">
+                          <span
+                            className={`text-xs px-2 py-0.5 rounded-full ${
+                              application.status === 'pending'
+                                ? 'bg-indigo-100 text-indigo-700 dark:bg-indigo-900/30 dark:text-indigo-300'
+                                : application.status === 'approved'
+                                  ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-300'
+                                  : 'bg-rose-100 text-rose-700 dark:bg-rose-900/30 dark:text-rose-300'
+                            }`}
+                          >
+                            {application.status}
+                          </span>
+                        </td>
+                        <td className="py-2">
+                          {license ? (
+                            <span className="text-xs font-medium text-emerald-700 dark:text-emerald-400">
+                              {license.licenseType}
+                            </span>
+                          ) : (
+                            <span className="text-xs text-gray-400 dark:text-gray-500">None</span>
+                          )}
+                        </td>
+                        <td className="py-2 text-right">
+                          {application.status === 'pending' ? (
+                            <>
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  reviewPublisherApplication(application.id, 'approved', 'admin', 'Approved')
+                                }
+                                className="text-[10px] px-2 py-0.5 rounded bg-emerald-600 text-white hover:bg-emerald-700"
+                              >
+                                Approve
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  reviewPublisherApplication(application.id, 'rejected', 'admin', 'Not a fit')
+                                }
+                                className="ml-1 text-[10px] px-2 py-0.5 rounded bg-rose-600 text-white hover:bg-rose-700"
+                              >
+                                Reject
+                              </button>
+                            </>
+                          ) : (
+                            <span className="text-xs text-gray-400 dark:text-gray-500">
+                              {application.status}
+                            </span>
+                          )}
+                        </td>
+                      </tr>
+                    );
+                  })}
+                  {publisherApplications.length === 0 && (
+                    <tr>
+                      <td colSpan={4} className="py-4 text-center text-xs text-gray-400 dark:text-gray-500">
+                        No publisher applications yet.
+                      </td>
+                    </tr>
+                  )}
+                </tbody>
+              </table>
             </div>
           </section>
         )}

@@ -142,3 +142,48 @@ export interface ForumReply {
   likedBy: string[];
   isAcceptedAnswer?: boolean;
 }
+
+export type PublisherApplicationStatus = 'pending' | 'approved' | 'rejected';
+
+export interface PublisherApplication {
+  id: string;
+  outletName: string;
+  outletUrl: string;
+  contactName: string;
+  contactEmail: string;
+  feedUrl: string;
+  description: string;
+  submittedAt: string;
+  status: PublisherApplicationStatus;
+  reviewedBy?: string;
+  reviewedAt?: string;
+  reviewNotes?: string;
+}
+
+export type LicenseType = 'attribution' | 'syndication' | 'partner';
+
+export interface PublisherLicense {
+  id: string;
+  outletName: string;
+  outletUrl: string;
+  feedUrl: string;
+  licenseType: LicenseType;
+  grantedAt: string;
+  expiresAt: string | null;
+  grantedBy: string;
+  active: boolean;
+}
+
+export type GrowthEventType =
+  | 'reader-signup'
+  | 'article-view'
+  | 'story-share'
+  | 'app-install'
+  | 'newsletter-signup';
+
+export interface GrowthEvent {
+  id: string;
+  eventType: GrowthEventType;
+  occurredAt: string;
+  metadata?: Record<string, string | number>;
+}
