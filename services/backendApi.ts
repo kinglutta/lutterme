@@ -17,6 +17,7 @@ export const BACKEND_ENDPOINTS = {
   articles: '/api/v1/articles',
   comments: '/api/v1/comments',
   auth: '/api/v1/auth',
+  analytics: '/api/v1/analytics',
 } as const;
 
 export const isBackendEnabled = (): boolean => Boolean(API_BASE_URL);
@@ -114,6 +115,21 @@ export const submitRemoteComment = async (articleId: string, text: string, autho
     { type: 'comment', articleId, text, authorName },
     result => result.ok,
   );
+  return result.ok;
+};
+
+export interface ReaderAnalyticsEvent {
+  articleId: string;
+  eventType: 'article-opened' | 'article-completed';
+  occurredAt: string;
+}
+
+/** Phase 9 analytics delivery: forwards reader events to the production backend. */
+export const trackReaderEvent = async (event: ReaderAnalyticsEvent): Promise<boolean> => {
+  const result = await backendRequest<{ success?: boolean }>(BACKEND_ENDPOINTS.analytics, {
+    method: 'POST',
+    body: JSON.stringify(event),
+  });
   return result.ok;
 };
 

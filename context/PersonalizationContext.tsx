@@ -1,6 +1,7 @@
 import React, { createContext, useState, useContext, useEffect, ReactNode } from 'react';
 import { Article, Category } from '../types';
 import { useArticles } from './ArticleContext';
+import { isBackendEnabled, trackReaderEvent } from '../services/backendApi';
 import { readJSON, writeJSON } from '../utils/storage';
 
 interface PersonalizationContextType {
@@ -55,6 +56,15 @@ export const PersonalizationProvider: React.FC<{ children: ReactNode }> = ({ chi
 
   const recordArticleView = (articleId: string) => {
     setReadingHistory(prev => [articleId, ...prev.filter(id => id !== articleId)].slice(0, 100));
+    // Phase 9 analytics delivery: forward reader events to the production
+    // backend when configured; the local reading history stays authoritative.
+    if (isBackendEnabled()) {
+      void trackReaderEvent({
+        articleId,
+        eventType: 'article-opened',
+        occurredAt: new Date().toISOString(),
+      });
+    }
   };
 
   const clearReadingHistory = () => setReadingHistory([]);
