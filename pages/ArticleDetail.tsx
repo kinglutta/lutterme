@@ -17,6 +17,7 @@ import { usePersonalization } from '../context/PersonalizationContext';
 import { getArticleComments, saveArticleComments, submitArticleComment } from '../utils/commentStore';
 import { makeId } from '../utils/storage';
 import { formatArticleDate } from '../utils/dates';
+import { SEOHead, articleJsonLd, siteUrl, DEFAULT_IMAGE } from '../services/seo';
 
 const readTime = (content: string): string => {
   const words = content.trim().split(/\s+/).length;
@@ -198,8 +199,25 @@ const ArticleDetail: React.FC = () => {
     });
   };
 
+  const articleMeta = {
+    title: article.title,
+    description: article.excerpt,
+    path: `/article/${article.id}`,
+    image: article.imageUrl || DEFAULT_IMAGE,
+    type: 'article' as const,
+    publishedAt: article.publishedAt,
+    author: article.author,
+    section: article.category,
+    article: {
+      sourceName: article.sourceName,
+      sourceUrl: article.sourceUrl,
+    },
+  };
+
   return (
-    <div className="relative">
+    <>
+      <SEOHead {...articleMeta} jsonLd={articleJsonLd(article)} />
+      <div className="relative">
       {/* Reading Progress Bar */}
       <div className="fixed top-16 left-0 w-full h-1 bg-transparent z-40">
         <div className="h-full bg-ghana-red transition-all duration-300 ease-out" style={{ width: `${scrollProgress * 100}%` }}></div>
@@ -514,6 +532,7 @@ const ArticleDetail: React.FC = () => {
         </div>
       </div>
     </div>
+    </>
   );
 };
 

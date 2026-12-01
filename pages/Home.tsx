@@ -9,6 +9,7 @@ import { Category } from '../types';
 import { createAnimatedArtwork } from '../services/articleArtwork';
 import { Play, TrendingUp, Eye, Clock } from 'lucide-react';
 import { Link, useParams } from 'react-router-dom';
+import { SEOHead, defaultMeta } from '../services/seo';
 
 const categoryImage: Record<string, string> = {
   [Category.News]: `${import.meta.env.BASE_URL}assets/category-news.svg`,
@@ -54,8 +55,23 @@ const Home: React.FC = () => {
     return () => { clearInterval(tA); clearInterval(tV); clearInterval(tS); };
   }, [publishedArticles]);
 
+  const isCategoryPage = !!category;
+  const categoryTitle = category ? `${category.charAt(0).toUpperCase()}${category.slice(1)} News` : 'LUTTERME — Ghana\'s Modern Pulse';
+  const categoryDescription = category
+    ? `Latest ${categorySlug} stories from Ghana and around the world, credited to original publishers.`
+    : defaultMeta.description;
+
   return (
-    <div className="container mx-auto px-4 py-6">
+    <>
+      <SEOHead
+        title={isCategoryPage ? categoryTitle : defaultMeta.title}
+        description={categoryDescription}
+        path={isCategoryPage ? `/category/${categorySlug}` : '/'}
+        image={defaultMeta.image}
+        type="website"
+        section={isCategoryPage ? categorySlug : undefined}
+      />
+      <div className="container mx-auto px-4 py-6">
       {/* Hero Section - full bleed banner */}
       {!category && featured && (
         <section className="mb-10 relative rounded-2xl overflow-hidden border border-gray-200 dark:border-gray-800 shadow-xl group cursor-pointer" onClick={() => {}}>
@@ -205,6 +221,7 @@ const Home: React.FC = () => {
         </div>
       </div>
     </div>
+    </>
   );
 };
 

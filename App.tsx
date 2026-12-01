@@ -3,6 +3,7 @@ import { HashRouter as Router, Routes, Route, Outlet, Navigate } from 'react-rou
 import Header from './components/Header';
 import Footer from './components/Footer';
 import BreakingNews from './components/BreakingNews';
+import ErrorBoundary from './components/ErrorBoundary';
 import { AuthProvider } from './context/AuthContext';
 import { ArticleProvider } from './context/ArticleContext';
 import { PersonalizationProvider } from './context/PersonalizationContext';
@@ -15,28 +16,30 @@ import { IPTVProvider } from './context/IPTVContext';
 import { StationsProvider } from './context/StationsContext';
 import { PublisherGrowthProvider } from './services/publisherGrowth';
 
+import { route } from './utils/routeWrapper';
+
 // Route-level code splitting keeps the initial bundle small.
-const Home = lazy(() => import('./pages/Home'));
-const SearchResults = lazy(() => import('./pages/SearchResults'));
-const ArticleDetail = lazy(() => import('./pages/ArticleDetail'));
-const Community = lazy(() => import('./pages/Community'));
-const Roadmap = lazy(() => import('./pages/Roadmap'));
-const SignIn = lazy(() => import('./pages/SignIn'));
-const SignUp = lazy(() => import('./pages/SignUp'));
-const Profile = lazy(() => import('./pages/Profile'));
-const SubmitStory = lazy(() => import('./pages/SubmitStory'));
-const AdminDashboard = lazy(() => import('./pages/AdminDashboard'));
-const WriterDashboard = lazy(() => import('./pages/WriterDashboard'));
-const ArticleEditor = lazy(() => import('./pages/ArticleEditor'));
-const LiveMedia = lazy(() => import('./pages/LiveMedia'));
-const LiveNewsPage = lazy(() => import('./pages/LiveNewsPage'));
-const SportsPage = lazy(() => import('./pages/SportsPage'));
-const WriterApplication = lazy(() => import('./pages/WriterApplication'));
-const TopicDetail = lazy(() => import('./pages/TopicDetail'));
-const NewTopic = lazy(() => import('./pages/NewTopic'));
-const Bookmarks = lazy(() => import('./pages/Bookmarks'));
-const InfoPage = lazy(() => import('./pages/InfoPage'));
-const ContactPage = lazy(() => import('./pages/ContactPage'));
+const Home = route(lazy(() => import('./pages/Home')));
+const SearchResults = route(lazy(() => import('./pages/SearchResults')));
+const ArticleDetail = route(lazy(() => import('./pages/ArticleDetail')));
+const Community = route(lazy(() => import('./pages/Community')));
+const Roadmap = route(lazy(() => import('./pages/Roadmap')));
+const SignIn = route(lazy(() => import('./pages/SignIn')));
+const SignUp = route(lazy(() => import('./pages/SignUp')));
+const Profile = route(lazy(() => import('./pages/Profile')));
+const SubmitStory = route(lazy(() => import('./pages/SubmitStory')));
+const AdminDashboard = route(lazy(() => import('./pages/AdminDashboard')));
+const WriterDashboard = route(lazy(() => import('./pages/WriterDashboard')));
+const ArticleEditor = route(lazy(() => import('./pages/ArticleEditor')));
+const LiveMedia = route(lazy(() => import('./pages/LiveMedia')));
+const LiveNewsPage = route(lazy(() => import('./pages/LiveNewsPage')));
+const SportsPage = route(lazy(() => import('./pages/SportsPage')));
+const WriterApplication = route(lazy(() => import('./pages/WriterApplication')));
+const TopicDetail = route(lazy(() => import('./pages/TopicDetail')));
+const NewTopic = route(lazy(() => import('./pages/NewTopic')));
+const Bookmarks = route(lazy(() => import('./pages/Bookmarks')));
+const InfoPage = route(lazy(() => import('./pages/InfoPage')));
+const ContactPage = route(lazy(() => import('./pages/ContactPage')));
 
 const Layout = () => {
   return (
