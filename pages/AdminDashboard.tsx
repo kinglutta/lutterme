@@ -35,6 +35,17 @@ import {
 import { formatArticleDate } from '../utils/dates';
 import ArticleImage from '../components/ArticleImage';
 import { getBackendOpsStatus } from '../services/backendApi';
+import {
+  SUBSCRIPTION_PLANS,
+  AD_SLOTS,
+  SPONSOR_CAMPAIGNS,
+  getSubscription,
+  setSubscription,
+  recordAdImpression,
+  getAdImpressions,
+  isAdFree,
+  SubscriptionTier,
+} from '../services/subscriptionOperations';
 
 type DashboardTab = 'my' | 'pending' | 'published' | 'drafts' | 'all' | 'applications';
 type SortKey = 'newest' | 'oldest' | 'views' | 'title';
@@ -143,6 +154,9 @@ const AdminDashboard: React.FC = () => {
   const [pendingBackendWrites, setPendingBackendWrites] = useState(0);
   const [backendMigrationComplete, setBackendMigrationComplete] = useState<'checking' | true | false>('checking');
 
+  const [subscriptionTier, setSubscriptionTier] = useState<SubscriptionTier>('free');
+  const [adImpressions, setAdImpressions] = useState<Record<string, number>>({});
+
   useEffect(() => {
     if (user?.role !== 'admin') return;
     let active = true;
@@ -158,6 +172,12 @@ const AdminDashboard: React.FC = () => {
     return () => {
       active = false;
     };
+  }, [user?.role]);
+
+  useEffect(() => {
+    if (user?.role !== 'admin') return;
+    setSubscriptionTier(getSubscription().tier);
+    setAdImpressions(getAdImpressions());
   }, [user?.role]);
 
   useEffect(() => {
@@ -591,6 +611,87 @@ const AdminDashboard: React.FC = () => {
               <RefreshCw className={`w-4 h-4 ${isImporting ? 'animate-spin' : ''}`} />
               {isImporting ? 'Scanning sources…' : 'Scan all sources'}
             </button>
+          </section>
+        )}
+
+        {/* Subscription & advertising operations */}
+        {isAdmin && (
+          <section className="bg-emerald-50 dark:bg-emerald-900/20 border border-emerald-200 dark:border-emerald-800 rounded-xl p-4 mb-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-4 w-full">
+              <div>
+                <div className="flex items-center gap-2">
+                  <p className="font-semibold text-emerald-900 dark:text-emerald-100">
+                    Subscription & advertising ops
+                  </p>
+                  <span className="text-[10px] px-1.5 py-0.5 rounded-full bg-emerald-600 text-white font-bold">
+                    {subscriptionTier} tier
+                  </span>
+                </div>
+                <p className="text-sm text-emerald-800 dark:text-emerald-200/80 mt-1">
+                  Reader plans and ad inventory. Supporter/Premium tiers suppress ads.
+                </p>
+                <div className="flex flex-wrap gap-x-2 gap-y-1 mt-2">
+                  {SUBSCRIPTION_PLANS.map((plan) => (
+                    <button
+                      key={plan.id}
+                      type="button"
+                      onClick={() => setSubscription({ tier: plan.id })}
+                      disabled={plan.id === subscriptionTier}
+                      className={`inline-flex items-center gap-1 px-2 py-1 rounded text-xs font-medium border transition-colors ${
+                        plan.id === subscriptionTier
+                          ? 'bg-emerald-600 text-white border-emerald-600'
+                          : 'bg-white dark:bg-gray-800 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-700 hover:bg-emerald-50 dark:hover:bg-emerald-900/30'
+                      }`}
+                    >
+                      {plan.id.charAt(0).toUpperCase() + plan.id.slice(1)}
+                      {plan.priceGhs !== null && ` • GH¢${plan.priceGhs}/mo`}
+                    </button>
+                  ))}
+                </div>
+              </div>
+              <div className="flex flex-col gap-2 w-full lg:w-auto">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-xs font-medium text-emerald-700 dark:text-emerald-400">Ad impressions</span>
+                  <button
+                    type="button"
+                    onClick={() => recordAdImpression('header-top')}
+                    className="text-xs text-emerald-600 dark:text-emerald-400 hover:underline"
+                  >
+                    Record header impression
+                  </button>
+                </div>
+                <div className="grid grid-cols-2 gap-2 text-xs">
+                  {AD_SLOTS.map((slot) => (
+                    <div key={slot.id} className="px-2 py-1 rounded bg-white dark:bg-gray-800 border border-emerald-200 dark:border-emerald-700">
+                      <div className="flex justify-between">
+                        <span>{slot.label}</span>
+                        <span className="font-mono">{adImpressions[slot.id] || 0}</span>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+            <div className="w-full lg:w-auto mt-4 lg:mt-0">
+              <p className="text-xs font-medium text-emerald-700 dark:text-emerald-400 mb-1">
+                Sponsor campaigns
+              </p>
+              <div className="flex flex-wrap gap-2">
+                {SPONSOR_CAMPAIGNS.map((campaign) => (
+                  <div
+                    key={campaign.id}
+                    className="inline-flex items-center gap-1 px-2 py-1 rounded bg-white dark:bg-gray-800 border border-emerald-200 dark:border-emerald-700"
+                  >
+                    <span className="text-xs">{campaign.sponsor}</span>
+                    {campaign.active && (
+                      <span className="text-[10px] px-1 py-0 rounded-full bg-emerald-100 text-emerald-700 dark:bg-emerald-900/50 dark:text-emerald-300">
+                        Active
+                      </span>
+                    )}
+                  </div>
+                ))}
+              </div>
+            </div>
           </section>
         )}
 
