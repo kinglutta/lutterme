@@ -34,7 +34,7 @@ import {
 } from '../types';
 import { formatArticleDate } from '../utils/dates';
 import ArticleImage from '../components/ArticleImage';
-import { checkBackendHealth } from '../services/backendApi';
+import { checkBackendHealth, getPendingBackendWriteCount } from '../services/backendApi';
 
 type DashboardTab = 'my' | 'pending' | 'published' | 'drafts' | 'all' | 'applications';
 type SortKey = 'newest' | 'oldest' | 'views' | 'title';
@@ -140,13 +140,17 @@ const AdminDashboard: React.FC = () => {
   const [importMessage, setImportMessage] = useState('');
 
   const [backendHealth, setBackendHealth] = useState<'checking' | 'up' | 'down'>('checking');
+  const [pendingBackendWrites, setPendingBackendWrites] = useState(0);
 
   useEffect(() => {
     if (user?.role !== 'admin') return;
     let active = true;
     const checkBackend = async () => {
       const isUp = await checkBackendHealth();
-      if (active) setBackendHealth(isUp ? 'up' : 'down');
+      if (active) {
+        setBackendHealth(isUp ? 'up' : 'down');
+        setPendingBackendWrites(getPendingBackendWriteCount());
+      }
     };
     void checkBackend();
     return () => {
@@ -556,6 +560,12 @@ const AdminDashboard: React.FC = () => {
                       : backendHealth === 'up'
                         ? 'Operational'
                         : 'Unreachable'}
+                    {pendingBackendWrites > 0 && (
+                      <span className="text-amber-700 dark:text-amber-300 font-semibold">
+                        {' · '}
+                        {pendingBackendWrites} offline write{pendingBackendWrites === 1 ? '' : 's'} queued
+                      </span>
+                    )}
                   </span>
                 )}
               </div>

@@ -183,6 +183,9 @@ export const flushPendingBackendWrites = async (): Promise<number> => {
   return recovered;
 };
 
+/** Phase 10 backend ops: number of writes currently queued for offline recovery. */
+export const getPendingBackendWriteCount = (): number => pendingWrites.length;
+
 /** Phase 10 backend operations: liveness probe for the production API. */
 export const checkBackendHealth = async (): Promise<boolean> => {
   const result = await backendRequest<{ status?: string }>(BACKEND_ENDPOINTS.health);
