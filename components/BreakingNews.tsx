@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   AlertCircle,
@@ -10,6 +10,7 @@ import {
   X,
 } from 'lucide-react';
 import { fetchBreakingNews, NewsAPIArticle } from '../services/newsApiService';
+import { sendPushNotification } from '../services/pushNotifications';
 
 type TickerStatus = 'loading' | 'ready' | 'unavailable';
 
@@ -27,6 +28,7 @@ const BreakingNews: React.FC = () => {
   const [hoverPaused, setHoverPaused] = useState(false);
   const [focusPaused, setFocusPaused] = useState(false);
   const [expanded, setExpanded] = useState(false);
+  const notifiedBreakingRef = useRef<Set<string>>(new Set());
 
   useEffect(() => {
     let active = true;
@@ -50,6 +52,23 @@ const BreakingNews: React.FC = () => {
       active = false;
     };
   }, [attempt]);
+
+  // Phase 9 push delivery: alert subscribers once per breaking story that is
+  // surfaced by the breaking ticker. The push service no-ops when unsupported.
+  useEffect(() => {
+    if (status !== 'ready' || items.length === 0) return;
+
+    items.forEach(item => {
+      const key = `${item.sourceName || 'bing'}-${item.id}`;
+      if (notifiedBreakingRef.current.has(key)) return;
+      notifiedBreakingRef.current.add(key);
+      void sendPushNotification({
+        title: `Breaking: ${item.title}`,
+        body: `Breaking news via ${item.sourceName || 'Bing News'}`,
+        url: `/article/${item.id}`,
+      });
+    });
+  }, [items, status]);
 
   const isPaused =
     userPaused || hoverPaused || focusPaused || status !== 'ready' || items.length < 2;
