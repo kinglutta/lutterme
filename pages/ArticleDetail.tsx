@@ -284,7 +284,12 @@ const ArticleDetail: React.FC = () => {
                       <div className="w-8 h-8 bg-gray-200 dark:bg-gray-700 rounded-full flex items-center justify-center">
                           <User className="w-4 h-4 text-gray-500 dark:text-gray-300" />
                       </div>
-                      <span className="font-medium text-gray-900 dark:text-gray-200">{article.author}</span>
+                      <Link
+                        to={`/author/${article.authorId || article.author.toLowerCase().replace(/\s+/g, '-')}`}
+                        className="font-medium text-gray-900 dark:text-gray-200 hover:text-ghana-red transition-colors"
+                      >
+                        {article.author}
+                      </Link>
                   </div>
                   <div className="flex items-center gap-1">
                       <Clock className="w-4 h-4" /> {formatArticleDate(article.publishedAt)}
