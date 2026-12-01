@@ -1,0 +1,18 @@
+User-agent: *
+Allow: /
+
+# Disallow non-public internal routes
+Disallow: /admin
+Disallow: /writer
+Disallow: /signin
+Disallow: /signup
+Disallow: /profile
+Disallow: /submit-story
+Disallow: /apply-writer
+Disallow: /bookmarks
+
+# Sitemap
+Sitemap: https://kinglutta.github.io/lutterme/sitemap.xml
+
+# Crawl delay for polite scraping
+Crawl-delay: 1

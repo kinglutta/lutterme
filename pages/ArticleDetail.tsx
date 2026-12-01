@@ -51,7 +51,7 @@ const ArticleDetail: React.FC = () => {
   );
   const [newCommentText, setNewCommentText] = useState('');
 
-  const recommendedArticles = getRecommendedArticles(article, 3);
+  const recommendedArticles = article ? getRecommendedArticles(article, 3) : [];
 
   // Make a routed live brief part of the local library so bookmarking,
   // comments and related stories work exactly like any other article.

@@ -8,7 +8,7 @@ interface ForumContextType {
   getTopicsByCategory: (categoryId: string) => ForumTopic[];
   getTopic: (topicId: string) => ForumTopic | undefined;
   createTopic: (topic: Omit<ForumTopic, 'id' | 'createdAt' | 'updatedAt' | 'views' | 'replies' | 'likes' | 'likedBy' | 'isPinned' | 'isLocked'>) => void;
-  createReply: (topicId: string, reply: { content: string; authorId: string; authorName: string }) => void;
+  createReply: (topicId: string, reply: Omit<ForumReply, 'id' | 'topicId' | 'createdAt' | 'likes' | 'likedBy'>) => void;
   likeTopic: (topicId: string, userId: string) => void;
   likeReply: (topicId: string, replyId: string, userId: string) => void;
   incrementViews: (topicId: string) => void;
@@ -160,10 +160,11 @@ export const ForumProvider: React.FC<{ children: ReactNode }> = ({ children }) =
     setTopics(prev => [newTopic, ...prev]);
   };
 
-  const createReply = (topicId: string, replyData: Omit<ForumReply, 'id' | 'createdAt' | 'likes' | 'likedBy'>) => {
+  const createReply = (topicId: string, replyData: Omit<ForumReply, 'id' | 'topicId' | 'createdAt' | 'likes' | 'likedBy'>) => {
     const now = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
     const newReply: ForumReply = {
       ...replyData,
+      topicId,
       id: makeId('r'),
       createdAt: now,
       likes: 0,

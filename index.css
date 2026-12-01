@@ -1,4 +1,7 @@
 /* LUTTERME - Ghana's Modern Pulse */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
 /* Custom animations */
 @keyframes headline-in {
