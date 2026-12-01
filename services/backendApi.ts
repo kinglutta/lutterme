@@ -1,7 +1,8 @@
 import { Article } from '../types';
 
 /**
- * Phase 9 backend delivery: thin REST client for the production LUTTERME API.
+ * Phase 9 backend delivery: thin REST client for the production LUTTERME API,
+ * including a small offline write queue.
  *
  * The API base URL is supplied through a `VITE_*` environment variable so the
  * same static bundle can run against the local demo persistence layer or a
@@ -58,37 +59,109 @@ const backendRequest = async <T>(path: string, init: RequestInit = {}): Promise<
   }
 };
 
+type PendingBackendWrite =
+  | { type: 'article-save'; article: Article }
+  | { type: 'article-delete'; id: string }
+  | { type: 'comment'; articleId: string; text: string; authorName: string };
+
+/** Writes that could not reach the backend, waiting to be flushed later. */
+const pendingWrites: PendingBackendWrite[] = [];
+
+const runTask = async <T>(
+  task: () => Promise<T>,
+  pending: PendingBackendWrite,
+  succeeded: (result: T) => boolean,
+): Promise<T> => {
+  const result = await task();
+  const index = pendingWrites.indexOf(pending);
+  if (succeeded(result)) {
+    if (index >= 0) pendingWrites.splice(index, 1);
+    return result;
+  }
+  pendingWrites.push(pending);
+  return result;
+};
+
+export const saveRemoteArticle = async (article: Article): Promise<Article | null> => {
+  const result = await runTask(
+    () =>
+      backendRequest<Article>(`${BACKEND_ENDPOINTS.articles}/${encodeURIComponent(article.id)}`, {
+        method: 'PUT',
+        body: JSON.stringify(article),
+      }),
+    { type: 'article-save', article },
+    result => result.ok,
+  );
+  return result.ok ? result.data ?? null : null;
+};
+
+export const deleteRemoteArticle = async (id: string): Promise<boolean> => {
+  const result = await runTask(
+    () => backendRequest<{ success?: boolean }>(`${BACKEND_ENDPOINTS.articles}/${encodeURIComponent(id)}`, { method: 'DELETE' }),
+    { type: 'article-delete', id },
+    result => result.ok,
+  );
+  return result.ok;
+};
+
+export const submitRemoteComment = async (articleId: string, text: string, authorName: string): Promise<boolean> => {
+  const result = await runTask(
+    () =>
+      backendRequest<{ success?: boolean }>(BACKEND_ENDPOINTS.comments, {
+        method: 'POST',
+        body: JSON.stringify({ articleId, text, authorName }),
+      }),
+    { type: 'comment', articleId, text, authorName },
+    result => result.ok,
+  );
+  return result.ok;
+};
+
+const executePendingWrite = async (write: PendingBackendWrite): Promise<boolean> => {
+  switch (write.type) {
+    case 'article-save': {
+      const result = await backendRequest<Article>(
+        `${BACKEND_ENDPOINTS.articles}/${encodeURIComponent(write.article.id)}`,
+        { method: 'PUT', body: JSON.stringify(write.article) },
+      );
+      return result.ok;
+    }
+    case 'article-delete': {
+      const result = await backendRequest<{ success?: boolean }>(
+        `${BACKEND_ENDPOINTS.articles}/${encodeURIComponent(write.id)}`,
+        { method: 'DELETE' },
+      );
+      return result.ok;
+    }
+    case 'comment': {
+      const result = await backendRequest<{ success?: boolean }>(BACKEND_ENDPOINTS.comments, {
+        method: 'POST',
+        body: JSON.stringify({ articleId: write.articleId, text: write.text, authorName: write.authorName }),
+      });
+      return result.ok;
+    }
+  }
+};
+
+/**
+ * Phase 9 offline delivery: replays queued backend writes that previously failed.
+ * Returns how many writes were recovered.
+ */
+export const flushPendingBackendWrites = async (): Promise<number> => {
+  const pending = pendingWrites.splice(0, pendingWrites.length);
+  let recovered = 0;
+  for (const write of pending) {
+    const ok = await executePendingWrite(write);
+    if (ok) recovered += 1;
+    else pendingWrites.push(write);
+  }
+  return recovered;
+};
+
 /** Reads the published article library from the backend, or null when unavailable. */
 export const fetchRemoteArticles = async (category?: string): Promise<Article[] | null> => {
   const suffix = category ? `?category=${encodeURIComponent(category)}` : '';
   const result = await backendRequest<Article[]>(`${BACKEND_ENDPOINTS.articles}${suffix}`);
   if (!result.ok || !result.data) return null;
   return Array.isArray(result.data) ? result.data : [result.data];
-};
-
-/** Creates or updates an article record through the backend. */
-export const saveRemoteArticle = async (article: Article): Promise<Article | null> => {
-  const result = await backendRequest<Article>(`${BACKEND_ENDPOINTS.articles}/${encodeURIComponent(article.id)}`, {
-    method: 'PUT',
-    body: JSON.stringify(article),
-  });
-  if (!result.ok || !result.data) return null;
-  return result.data;
-};
-
-/** Removes an article record through the backend. */
-export const deleteRemoteArticle = async (id: string): Promise<boolean> => {
-  const result = await backendRequest<{ success?: boolean }>(`${BACKEND_ENDPOINTS.articles}/${encodeURIComponent(id)}`, {
-    method: 'DELETE',
-  });
-  return result.ok;
-};
-
-/** Submits a reader comment through the backend. */
-export const submitRemoteComment = async (articleId: string, text: string, authorName: string): Promise<boolean> => {
-  const result = await backendRequest<{ success?: boolean }>(BACKEND_ENDPOINTS.comments, {
-    method: 'POST',
-    body: JSON.stringify({ articleId, text, authorName }),
-  });
-  return result.ok;
 };
