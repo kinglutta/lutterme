@@ -339,9 +339,9 @@ export const ROADMAP_DATA: RoadmapItem[] = [
   {
     phase: 'Phase 9',
     title: 'Production Native Apps & Backend',
-    description: 'Delivery phase: move the proven in-app experience into native app shells and production backend services while preserving credited, no-exit reading.',
+    description: 'Delivered native app shells, production backend services, push delivery, offline writes and reader analytics while preserving credited, no-exit reading.',
     timeline: 'Q1 2027',
-    status: 'in-progress',
+    status: 'completed',
     shipped: 'Q1 2027',
     highlights: [
       'Capacitor native shell scaffolding with iOS and Android platform projects.',
