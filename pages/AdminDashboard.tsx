@@ -34,6 +34,7 @@ import {
 } from '../types';
 import { formatArticleDate } from '../utils/dates';
 import ArticleImage from '../components/ArticleImage';
+import { checkBackendHealth } from '../services/backendApi';
 
 type DashboardTab = 'my' | 'pending' | 'published' | 'drafts' | 'all' | 'applications';
 type SortKey = 'newest' | 'oldest' | 'views' | 'title';
@@ -137,6 +138,21 @@ const AdminDashboard: React.FC = () => {
   const [applicationFilter, setApplicationFilter] = useState<'pending' | 'reviewed'>('pending');
   const [reviewNotes, setReviewNotes] = useState('');
   const [importMessage, setImportMessage] = useState('');
+
+  const [backendHealth, setBackendHealth] = useState<'checking' | 'up' | 'down'>('checking');
+
+  useEffect(() => {
+    if (user?.role !== 'admin') return;
+    let active = true;
+    const checkBackend = async () => {
+      const isUp = await checkBackendHealth();
+      if (active) setBackendHealth(isUp ? 'up' : 'down');
+    };
+    void checkBackend();
+    return () => {
+      active = false;
+    };
+  }, [user?.role]);
 
   useEffect(() => {
     if (user?.role === 'admin') setActiveTab('pending');
@@ -532,6 +548,16 @@ const AdminDashboard: React.FC = () => {
                 )}
                 <span>{lastScanSources}</span>
                 {importMessage && <span>{importMessage}</span>}
+                {isAdmin && (
+                  <span>
+                    Backend API:{' '}
+                    {backendHealth === 'checking'
+                      ? 'Checking…'
+                      : backendHealth === 'up'
+                        ? 'Operational'
+                        : 'Unreachable'}
+                  </span>
+                )}
               </div>
             </div>
             <button
