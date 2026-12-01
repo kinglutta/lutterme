@@ -348,6 +348,8 @@ export const ROADMAP_DATA: RoadmapItem[] = [
       'Native runtime detection and responsive web-shell foundation for app store wrappers.',
       'Backend API client with VITE_-based base URL and local demo fallback.',
       'Push notification service with VAPID key support and graceful degradation.',
+      'Offline backend write queue with flush recovery.',
+      'Reader event tracking to the backend.',
       'Native iOS and Android shells around the responsive web reader.',
       'Production authentication, articles, comments, forums and media storage.',
       'Push notifications, offline sync and reader analytics.',
