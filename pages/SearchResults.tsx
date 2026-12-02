@@ -3,6 +3,7 @@ import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { ArrowLeft, Search } from 'lucide-react';
 import { useArticles } from '../context/ArticleContext';
 import NewsCard from '../components/NewsCard';
+import { SEOHead, defaultMeta } from '../services/seo';
 
 const SearchResults: React.FC = () => {
   const [searchParams] = useSearchParams();
@@ -32,6 +33,14 @@ const SearchResults: React.FC = () => {
 
   return (
     <div className="container mx-auto px-4 py-8">
+      <SEOHead
+        title={query ? `Search: ${query} | LUTTERME` : 'Search | LUTTERME'}
+        description="Search credited Ghana and world news across LUTTERME."
+        path="/search"
+        image={defaultMeta.image}
+        type="website"
+        noIndex
+      />
       <Link
         to="/"
         className="inline-flex items-center gap-2 text-gray-600 dark:text-gray-400 hover:text-ghana-red mb-6"

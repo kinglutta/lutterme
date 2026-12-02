@@ -1,8 +1,9 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { CheckCircle2, ShieldCheck, Sparkles, Database, FileText, Users } from 'lucide-react';
+import { CheckCircle2, ShieldCheck, Sparkles, Database, FileText, Users, Scale } from 'lucide-react';
+import { SEOHead, defaultMeta } from '../services/seo';
 
-type InfoVariant = 'about' | 'privacy' | 'terms' | 'sources';
+type InfoVariant = 'about' | 'privacy' | 'terms' | 'sources' | 'editorial';
 
 interface InfoPageProps {
   variant: InfoVariant;
@@ -28,6 +29,11 @@ const copy: Record<InfoVariant, { title: string; subtitle: string; icon: React.R
     title: 'Sources & credits',
     subtitle: 'Every feed, API and public directory that powers LUTTERME is named here.',
     icon: <Database className="h-7 w-7" />,
+  },
+  editorial: {
+    title: 'Editorial standards',
+    subtitle: 'How LUTTERME credits sources, reviews submissions and handles corrections.',
+    icon: <Scale className="h-7 w-7" />,
   },
 };
 
@@ -104,6 +110,32 @@ const sections: Record<InfoVariant, Array<{ heading: string; body: string }>> = 
       body: 'When a publisher thumbnail is unavailable, LUTTERME generates deterministic animated SVG artwork locally. No photos are invented and no stock image is presented as a real news photograph.',
     },
   ],
+  editorial: [
+    {
+      heading: 'Our editorial mission',
+      body: 'LUTTERME Media Group curates Ghana and world news for readers at home and in the diaspora. We aim to be a fast, trustworthy pulse: clear headlines, named sources and a reader that keeps you on the story instead of bouncing you to another site.',
+    },
+    {
+      heading: 'Credit before speed',
+      body: 'Every external publisher story names the originating outlet, carries a visible “Publisher brief — not LUTTERME original reporting” label and exposes a copyable link to the original source. We do not present syndicated reporting, headlines or images as our own.',
+    },
+    {
+      heading: 'Corrections and updates',
+      body: 'When a credited feed is inaccurate or a headline changes, we update or remove the imported brief as soon as it is verified. Readers can flag an error through the contact page, and every correction request is reviewed by the editorial desk.',
+    },
+    {
+      heading: 'Human review for contributions',
+      body: 'Stories submitted by writers and citizens enter a pending review queue. Only an administrator can publish them. Automatic publishing applies solely to external publisher imports that are already credited to their source.',
+    },
+    {
+      heading: 'Automation and AI transparency',
+      body: 'Smart Brief summaries are generated only when a reader requests them and are labelled as AI-assisted. Automation is never used to invent quotes, photographs or headlines. Animated category artwork is generated locally and is not presented as documentary imagery.',
+    },
+    {
+      heading: 'Independence and advertising',
+      body: 'Commercial enquiries, sponsorships and advertising are handled separately from editorial selection. Where a commercial message appears, it is labelled so readers can distinguish it from credited news reporting.',
+    },
+  ],
 };
 
 const sourceNotes = [
@@ -124,8 +156,16 @@ const InfoPage: React.FC<InfoPageProps> = ({ variant }) => {
   const meta = copy[variant];
 
   return (
-    <div className="container mx-auto px-4 py-12">
-      <div className="mx-auto max-w-4xl">
+    <>
+      <SEOHead
+        title={`${meta.title} | LUTTERME`}
+        description={meta.subtitle}
+        path={`/${variant}`}
+        image={defaultMeta.image}
+        type="website"
+      />
+      <div className="container mx-auto px-4 py-12">
+        <div className="mx-auto max-w-4xl">
         <div className="mb-10 rounded-2xl border border-gray-100 bg-white p-8 text-center shadow-sm dark:border-gray-800 dark:bg-gray-900">
           <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-ghana-red/10 text-ghana-red">
             {meta.icon}
@@ -170,7 +210,8 @@ const InfoPage: React.FC<InfoPageProps> = ({ variant }) => {
           <Link to="/contact" className="rounded-full border border-gray-300 px-5 py-2 text-gray-700 hover:bg-gray-50 dark:border-gray-700 dark:text-gray-200 dark:hover:bg-gray-800">Contact LUTTERME</Link>
         </div>
       </div>
-    </div>
+      </div>
+    </>
   );
 };
 

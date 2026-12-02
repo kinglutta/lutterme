@@ -41,6 +41,11 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://kinglutta.github.io/lutterme/#/editorial</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://kinglutta.github.io/lutterme/#/contact</loc>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>

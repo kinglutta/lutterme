@@ -5,6 +5,7 @@ import { useAuth } from '../context/AuthContext';
 import { Navigate, Link } from 'react-router-dom';
 import { Bookmark, ArrowLeft } from 'lucide-react';
 import NewsCard from '../components/NewsCard';
+import { SEOHead, defaultMeta } from '../services/seo';
 
 const Bookmarks: React.FC = () => {
   const { user } = useAuth();
@@ -19,6 +20,14 @@ const Bookmarks: React.FC = () => {
 
   return (
     <div className="container mx-auto px-4 py-12">
+      <SEOHead
+        title="Saved Stories | LUTTERME"
+        description="Your saved LUTTERME stories, ready to read in the app."
+        path="/bookmarks"
+        image={defaultMeta.image}
+        type="website"
+        noIndex
+      />
       <div className="max-w-4xl mx-auto">
         <Link to="/" className="inline-flex items-center gap-2 text-gray-600 dark:text-gray-400 hover:text-ghana-red mb-6">
           <ArrowLeft className="w-4 h-4" /> Back to Home

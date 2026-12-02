@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Users, Radio, Trophy, Bookmark, Mail, MapPin, Clock, CheckCircle2 } from 'lucide-react';
+import { Users, Radio, Trophy, Bookmark, Mail, Clock, CheckCircle2 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { writeJSON } from '../utils/storage';
 
@@ -71,6 +71,7 @@ const Footer: React.FC = () => {
             <ul className="space-y-3 text-sm">
               <li><Link to="/roadmap" className="text-gray-400 hover:text-white transition-colors">Roadmap</Link></li>
               <li><Link to="/about" className="text-gray-400 hover:text-white transition-colors">About Us</Link></li>
+              <li><Link to="/editorial" className="text-gray-400 hover:text-white transition-colors">Editorial standards</Link></li>
               <li><Link to="/contact?topic=Advertising" className="text-gray-400 hover:text-white transition-colors">Advertise</Link></li>
               <li><Link to="/sources" className="text-gray-400 hover:text-white transition-colors">Sources & credits</Link></li>
               <li><Link to="/newsletter" className="text-gray-400 hover:text-white transition-colors">Newsletter</Link></li>

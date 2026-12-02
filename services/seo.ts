@@ -5,7 +5,7 @@
  * discoverable by search engines and social platforms.
  */
 
-import { useEffect, useState, useCallback, ReactNode } from 'react';
+import { useEffect, useState, ReactNode } from 'react';
 
 /** Canonical base URL for the deployed site. */
 export const SITE_URL = 'https://kinglutta.github.io/lutterme';
@@ -114,6 +114,9 @@ export const websiteJsonLd = () => ({
   },
 });
 
+/** JSON-LD payload: a single schema object or a list of them. */
+export type JsonLd = Record<string, unknown> | Array<Record<string, unknown>>;
+
 type MetaProps = {
   title?: string;
   description?: string;
@@ -195,7 +198,7 @@ export class HeadManager {
   private previousLinks: Array<HTMLLinkElement> = [];
   private previousJsonLd: Array<HTMLScriptElement> = [];
 
-  update(props: MetaProps, jsonLd?: Record<string, unknown>) {
+  update(props: MetaProps, jsonLd?: JsonLd) {
     this.clear();
 
     document.title = props.title ?? defaultMeta.title;
@@ -237,7 +240,7 @@ export class HeadManager {
 }
 
 /** React hook + component to manage document head declaratively. */
-export const useSEO = (props: MetaProps, jsonLd?: Record<string, unknown>) => {
+export const useSEO = (props: MetaProps, jsonLd?: JsonLd) => {
   const [manager] = useState(() => new HeadManager());
 
   useEffect(() => {
@@ -260,8 +263,8 @@ export const useSEO = (props: MetaProps, jsonLd?: Record<string, unknown>) => {
   return null;
 };
 
-export const SEOHead: React.FC<{ children?: ReactNode } & MetaProps & { jsonLd?: Record<string, unknown> }> = ({
-  children,
+export const SEOHead: React.FC<{ children?: ReactNode } & MetaProps & { jsonLd?: JsonLd }> = ({
+  children: _children,
   jsonLd,
   ...props
 }) => {

@@ -10,7 +10,7 @@ import { useParams, Link, useNavigate } from 'react-router-dom';
 import { useArticles } from '../context/ArticleContext';
 import { useAuth } from '../context/AuthContext';
 import { Article } from '../types';
-import { SEOHead, defaultMeta, siteUrl } from '../services/seo';
+import { SEOHead, defaultMeta } from '../services/seo';
 import NewsCard from '../components/NewsCard';
 import { formatArticleDate } from '../utils/dates';
 
@@ -28,7 +28,7 @@ interface AuthorInfo {
 
 const AuthorPage: React.FC = () => {
   const { authorId } = useParams<{ authorId: string }>();
-  const { articles, publishedArticles } = useArticles();
+  const { publishedArticles } = useArticles();
   const { user } = useAuth();
   const navigate = useNavigate();
 
@@ -41,9 +41,15 @@ const AuthorPage: React.FC = () => {
       return;
     }
 
-    // Find all articles by this author (by authorId or author name match)
+    // Find all articles by this author (by authorId or a slug of the author name).
+    const normalize = (value: string): string =>
+      value
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-+|-+$/g, '');
+    const target = normalize(authorId);
     const authorArticleList = publishedArticles.filter(
-      a => a.authorId === authorId || a.author.toLowerCase() === authorId.toLowerCase()
+      a => (a.authorId && a.authorId === authorId) || normalize(a.author) === target
     );
 
     if (authorArticleList.length === 0) {

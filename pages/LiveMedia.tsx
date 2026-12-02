@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { SEOHead, defaultMeta } from '../services/seo';
 import {
   AlertCircle,
   Award,
@@ -230,6 +231,13 @@ const LiveMedia: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-gray-50 dark:bg-gray-950 pb-16">
+      <SEOHead
+        title="Live Radio & TV | LUTTERME"
+        description="Listen to Ghana radio and watch public TV streams in one place on LUTTERME, credited to their broadcasters."
+        path="/live"
+        image={defaultMeta.image}
+        type="website"
+      />
       <audio
         ref={audioRef}
         onEnded={() => setIsPlaying(false)}

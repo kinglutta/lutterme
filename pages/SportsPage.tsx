@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { Trophy, Calendar, Play, RefreshCw, Clock, MapPin, Radio, Video } from 'lucide-react';
 import { fetchLiveMatches, fetchUpcomingMatches, fetchFinishedMatches, fetchGhanaMatches, SRCMatch } from '../services/sportsService';
 import SourceLink from '../components/SourceLink';
+import { SEOHead, defaultMeta } from '../services/seo';
 
 type MatchFilter = 'all' | 'live' | 'upcoming' | 'finished' | 'ghana';
 
@@ -86,6 +87,13 @@ const SportsPage: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-gray-50 dark:bg-gray-950 pb-12">
+      <SEOHead
+        title="Ghana Sports | Live scores, fixtures and tables | LUTTERME"
+        description="Follow Ghana and world sport on LUTTERME: live scores, fixtures, results and tables, with credited sources."
+        path="/sports"
+        image={defaultMeta.image}
+        type="website"
+      />
       <div className="bg-gradient-to-r from-green-800 to-green-600 text-white py-12 px-4">
         <div className="container mx-auto">
           <h1 className="text-4xl md:text-5xl font-black mb-2 flex items-center gap-3">

@@ -9,7 +9,7 @@ import { Category } from '../types';
 import { createAnimatedArtwork } from '../services/articleArtwork';
 import { Play, TrendingUp, Eye, Clock } from 'lucide-react';
 import { Link, useParams } from 'react-router-dom';
-import { SEOHead, defaultMeta } from '../services/seo';
+import { SEOHead, defaultMeta, websiteJsonLd, breadcrumbJsonLd } from '../services/seo';
 
 const categoryImage: Record<string, string> = {
   [Category.News]: `${import.meta.env.BASE_URL}assets/category-news.svg`,
@@ -70,6 +70,17 @@ const Home: React.FC = () => {
         image={defaultMeta.image}
         type="website"
         section={isCategoryPage ? categorySlug : undefined}
+        jsonLd={[
+          websiteJsonLd(),
+          ...(isCategoryPage
+            ? [
+                breadcrumbJsonLd([
+                  { name: 'Home', url: '/' },
+                  { name: categorySlug ?? 'Category', url: `/category/${categorySlug}` },
+                ]),
+              ]
+            : []),
+        ]}
       />
       <div className="container mx-auto px-4 py-6">
       {/* Hero Section - full bleed banner */}

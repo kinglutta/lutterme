@@ -1,12 +1,11 @@
 import React, { useState } from 'react';
 import { useForum } from '../context/ForumContext';
-import { useAuth } from '../context/AuthContext';
 import { Link } from 'react-router-dom';
 import { MessageSquare, Users, ThumbsUp, Pin, Eye, Plus } from 'lucide-react';
+import { SEOHead, defaultMeta } from '../services/seo';
 
 const Community: React.FC = () => {
   const { categories, topics, getTopicsByCategory } = useForum();
-  const { user } = useAuth();
   const [activeCategory, setActiveCategory] = useState<string | null>(null);
 
   const filteredTopics = activeCategory 
@@ -15,6 +14,13 @@ const Community: React.FC = () => {
 
   return (
     <div className="container mx-auto px-4 py-8">
+      <SEOHead
+        title="Community Forums | LUTTERME"
+        description="Join the LUTTERME community: discuss Ghana news, sports, entertainment and diaspora life with readers at home and abroad."
+        path="/community"
+        image={defaultMeta.image}
+        type="website"
+      />
       <div className="text-center mb-10">
         <h1 className="text-4xl font-bold mb-2">LUTTERME Community</h1>
         <p className="text-gray-600 max-w-2xl mx-auto">Join the conversation. Connect with Ghanaians home and abroad.</p>

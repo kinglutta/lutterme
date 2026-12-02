@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { ArrowLeft, CheckCircle2, Mail, Send } from 'lucide-react';
 import { makeId, writeJSON } from '../utils/storage';
+import { SEOHead, defaultMeta } from '../services/seo';
 
 const STORAGE_KEY = 'lutterme_contact_messages';
 
@@ -52,6 +53,13 @@ const ContactPage: React.FC = () => {
 
   return (
     <div className="container mx-auto px-4 py-12">
+      <SEOHead
+        title="Contact LUTTERME | Advertising, corrections and feedback"
+        description="Reach the LUTTERME editorial and commercial desks for advertising, corrections, feedback or account help."
+        path="/contact"
+        image={defaultMeta.image}
+        type="website"
+      />
       <div className="mx-auto max-w-2xl">
         <Link to="/" className="mb-6 inline-flex items-center gap-2 text-sm font-semibold text-ghana-red hover:underline">
           <ArrowLeft className="h-4 w-4" /> Back to headlines

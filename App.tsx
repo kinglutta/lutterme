@@ -110,6 +110,7 @@ const App: React.FC = () => {
                               <Route path="privacy" element={<InfoPage variant="privacy" />} />
                               <Route path="terms" element={<InfoPage variant="terms" />} />
                               <Route path="sources" element={<InfoPage variant="sources" />} />
+                              <Route path="editorial" element={<InfoPage variant="editorial" />} />
                               <Route path="contact" element={<ContactPage />} />
                               <Route path="live" element={<LiveMedia />} />
                               <Route path="live-news" element={<LiveNewsPage />} />

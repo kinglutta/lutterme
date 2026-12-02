@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
+import { SEOHead, defaultMeta } from '../services/seo';
 import { useLiveNews } from '../context/LiveNewsContext';
 import { RefreshCw, Clock, ChevronDown, Loader2, AlertCircle, Search, ArrowLeft } from 'lucide-react';
 import { Category } from '../types';
@@ -72,6 +73,13 @@ const LiveNewsPage: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-gray-50 dark:bg-gray-950 py-8">
+      <SEOHead
+        title="Live News Feed | LUTTERME"
+        description="Follow the LUTTERME live news feed as credited Ghana and world headlines update through the day."
+        path="/live-news"
+        image={defaultMeta.image}
+        type="website"
+      />
       <div className="container mx-auto px-4">
         <Link to="/" className="inline-flex items-center gap-2 text-gray-600 dark:text-gray-400 hover:text-ghana-red mb-6">
           <ArrowLeft className="w-4 h-4" /> Back to Home

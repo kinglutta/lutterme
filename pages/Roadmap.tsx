@@ -1,6 +1,7 @@
 import React from 'react';
 import { ROADMAP_DATA } from '../constants';
 import { CheckCircle2, Circle, Clock } from 'lucide-react';
+import { SEOHead, defaultMeta } from '../services/seo';
 
 const Roadmap: React.FC = () => {
   const completedCount = ROADMAP_DATA.filter(item => item.status === 'completed').length;
@@ -20,6 +21,13 @@ const Roadmap: React.FC = () => {
 
   return (
     <div className="container mx-auto px-4 py-12">
+      <SEOHead
+        title="LUTTERME Roadmap | Strategic delivery"
+        description="Follow the phased delivery roadmap for LUTTERME, Ghana's modern news and media platform."
+        path="/roadmap"
+        image={defaultMeta.image}
+        type="website"
+      />
       <div className="max-w-4xl mx-auto">
         <div className="text-center mb-16">
           <span className="inline-flex items-center gap-2 rounded-full bg-ghana-red/10 px-4 py-1 text-xs font-bold uppercase tracking-widest text-ghana-red">

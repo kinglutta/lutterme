@@ -8,7 +8,7 @@ import ArticleImage from '../components/ArticleImage';
 import RichContent from '../components/RichContent';
 import SourceLink from '../components/SourceLink';
 import { generateArticleSummary } from '../services/geminiService';
-import { Clock, User, Share2, MessageCircle, Sparkles, Facebook, Twitter, ThumbsUp, Send, Volume2, StopCircle, Lock, AlertTriangle, Bookmark, MapPin, ExternalLink, Copy, Check, Minus, Plus } from 'lucide-react';
+import { Clock, User, Share2, MessageCircle, Sparkles, Facebook, Twitter, ThumbsUp, Send, Volume2, StopCircle, Lock, AlertTriangle, MapPin, ExternalLink, Copy, Check, Minus, Plus } from 'lucide-react';
 import { Article, Comment } from '../types';
 import { useAuth } from '../context/AuthContext';
 import { useArticles } from '../context/ArticleContext';
@@ -17,7 +17,7 @@ import { usePersonalization } from '../context/PersonalizationContext';
 import { getArticleComments, saveArticleComments, submitArticleComment } from '../utils/commentStore';
 import { makeId } from '../utils/storage';
 import { formatArticleDate } from '../utils/dates';
-import { SEOHead, articleJsonLd, siteUrl, DEFAULT_IMAGE } from '../services/seo';
+import { SEOHead, articleJsonLd, breadcrumbJsonLd, DEFAULT_IMAGE } from '../services/seo';
 
 const readTime = (content: string): string => {
   const words = content.trim().split(/\s+/).length;
@@ -27,7 +27,7 @@ const readTime = (content: string): string => {
 const ArticleDetail: React.FC = () => {
   const { id } = useParams<{ id: string }>();
   const location = useLocation();
-  const { articles, getArticle, publishedArticles, addArticle } = useArticles();
+  const { getArticle, addArticle } = useArticles();
   const { liveArticles } = useLiveNews();
   const { user } = useAuth();
   const { recordArticleView, getRecommendedArticles } = usePersonalization();
@@ -216,7 +216,17 @@ const ArticleDetail: React.FC = () => {
 
   return (
     <>
-      <SEOHead {...articleMeta} jsonLd={articleJsonLd(article)} />
+      <SEOHead
+        {...articleMeta}
+        jsonLd={[
+          articleJsonLd(article),
+          breadcrumbJsonLd([
+            { name: 'Home', url: '/' },
+            { name: article.category, url: `/category/${String(article.category).toLowerCase()}` },
+            { name: article.title, url: `/article/${article.id}` },
+          ]),
+        ]}
+      />
       <div className="relative">
       {/* Reading Progress Bar */}
       <div className="fixed top-16 left-0 w-full h-1 bg-transparent z-40">
