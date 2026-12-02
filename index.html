@@ -6,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#CE1126" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="LUTTERME" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="mobile-web-app-capable" content="yes" />
     <link rel="manifest" href="/lutterme/manifest.webmanifest" />
@@ -23,96 +24,24 @@
     <meta property="og:description" content="Real-time Ghana news, sports, business, entertainment, and community media with live radio and TV. Credited publisher briefs, animated artwork, and in-app reading without leaving the site." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://kinglutta.github.io/lutterme/" />
-    <meta property="og:image" content="/lutterme/assets/og-image.svg" />
+    <meta property="og:image" content="https://kinglutta.github.io/lutterme/assets/og-image.svg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="LUTTERME — Ghana's Modern Pulse" />
     <meta property="og:site_name" content="LUTTERME" />
     <meta property="article:publisher" content="https://kinglutta.github.io/lutterme/" />
 
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="LUTTERME — Ghana's Modern Pulse" />
     <meta name="twitter:description" content="Real-time Ghana news, sports, business, entertainment, and community media with live radio and TV." />
-    <meta name="twitter:image" content="/lutterme/assets/og-image.svg" />
+    <meta name="twitter:image" content="https://kinglutta.github.io/lutterme/assets/og-image.svg" />
+    <meta name="twitter:image:alt" content="LUTTERME — Ghana's Modern Pulse" />
     <meta name="twitter:creator" content="@lutterme" />
 
     <title>LUTTERME | Ghana's Modern Pulse</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="dns-prefetch" href="https://fonts.googleapis.com" />
-    <script>
-      tailwind.config = {
-        darkMode: 'class',
-        theme: {
-          extend: {
-            colors: {
-              ghana: {
-                red: '#CE1126',
-                yellow: '#FCD116',
-                green: '#006B3F',
-                black: '#000000',
-              },
-              brand: {
-                50: '#f0f9ff',
-                100: '#e0f2fe',
-                500: '#0ea5e9',
-                600: '#0284c7',
-                900: '#0c4a6e',
-              },
-            },
-            fontFamily: {
-              sans: ['Inter', 'sans-serif'],
-              display: ['"Segoe UI"', 'Inter', 'sans-serif'],
-            },
-            animation: {
-              'marquee': 'marquee 25s linear infinite',
-              'marquee2': 'marquee2 25s linear infinite',
-              'fade-in': 'fadeIn 0.6s ease-out forwards',
-              'slide-up': 'slideUp 0.7s ease-out forwards',
-              'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
-              'scan': 'scan 3s linear infinite',
-            },
-            keyframes: {
-              marquee: {
-                '0%': { transform: 'translateX(0)' },
-                '100%': { transform: 'translateX(-50%)' },
-              },
-              marquee2: {
-                '0%': { transform: 'translateX(100%)' },
-                '100%': { transform: 'translateX(-50%)' },
-              },
-              fadeIn: {
-                '0%': { opacity: '0', transform: 'translateY(12px)' },
-                '100%': { opacity: '1', transform: 'translateY(0)' },
-              },
-              slideUp: {
-                '0%': { opacity: '0', transform: 'translateY(20px)' },
-                '100%': { opacity: '1', transform: 'translateY(0)' },
-              },
-              scan: {
-                '0%': { transform: 'translateY(-100%)' },
-                '100%': { transform: 'translateY(100%)' },
-              },
-            },
-            backdropBlur: {
-              xs: '2px',
-            },
-            typography: {
-              DEFAULT: {
-                css: {
-                  maxWidth: 'none',
-                  color: 'inherit',
-                  a: {
-                    color: '#CE1126',
-                    '&:hover': {
-                      color: '#FCD116',
-                    },
-                  },
-                },
-              },
-            },
-          },
-        },
-      }
-    </script>
+    <!-- Tailwind is compiled locally via PostCSS; theme lives in tailwind.config.js. -->
     <script>
       (function () {
         try {

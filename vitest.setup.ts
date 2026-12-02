@@ -1,4 +1,4 @@
-import { vi } from 'vitest';
+import { vi, beforeEach } from 'vitest';
 import '@testing-library/jest-dom';
 
 Object.defineProperty(window, 'matchMedia', {
@@ -15,22 +15,46 @@ Object.defineProperty(window, 'matchMedia', {
   })),
 });
 
-Object.defineProperty(window, 'localStorage', {
-  writable: true,
-  value: {
-    getItem: vi.fn(() => null),
-    setItem: vi.fn(),
-    removeItem: vi.fn(),
-    clear: vi.fn(),
-  },
-});
+/**
+ * Functional in-memory Web Storage mock. Browser storage can be unavailable or
+ * corrupted, so tests need a reliable implementation rather than bare spies.
+ */
+class MemoryStorage implements Storage {
+  private store = new Map<string, string>();
 
-Object.defineProperty(window, 'sessionStorage', {
-  writable: true,
-  value: {
-    getItem: vi.fn(() => null),
-    setItem: vi.fn(),
-    removeItem: vi.fn(),
-    clear: vi.fn(),
-  },
+  get length(): number {
+    return this.store.size;
+  }
+
+  clear(): void {
+    this.store.clear();
+  }
+
+  getItem(key: string): string | null {
+    return this.store.has(key) ? (this.store.get(key) as string) : null;
+  }
+
+  key(index: number): string | null {
+    return Array.from(this.store.keys())[index] ?? null;
+  }
+
+  removeItem(key: string): void {
+    this.store.delete(key);
+  }
+
+  setItem(key: string, value: string): void {
+    this.store.set(key, String(value));
+  }
+}
+
+const local = new MemoryStorage();
+const session = new MemoryStorage();
+
+Object.defineProperty(window, 'localStorage', { writable: true, value: local });
+Object.defineProperty(window, 'sessionStorage', { writable: true, value: session });
+
+beforeEach(() => {
+  local.clear();
+  session.clear();
+  vi.restoreAllMocks();
 });

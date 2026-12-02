@@ -61,7 +61,7 @@ interface PushManagerLike {
   unsubscribe?: () => Promise<PushSubscription | null>;
 }
 
-const unsubscribeFromPushNotifications = async (): Promise<boolean> => {
+export const unsubscribeFromPushNotifications = async (): Promise<boolean> => {
   if (!pushSubscription) return true;
   try {
     const registration = await navigator.serviceWorker.ready;

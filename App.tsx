@@ -3,7 +3,6 @@ import { HashRouter as Router, Routes, Route, Outlet, Navigate } from 'react-rou
 import Header from './components/Header';
 import Footer from './components/Footer';
 import BreakingNews from './components/BreakingNews';
-import ErrorBoundary from './components/ErrorBoundary';
 import { AuthProvider } from './context/AuthContext';
 import { ArticleProvider } from './context/ArticleContext';
 import { PersonalizationProvider } from './context/PersonalizationContext';
@@ -44,14 +43,33 @@ const InfoPage = route(lazy(() => import('./pages/InfoPage')));
 const ContactPage = route(lazy(() => import('./pages/ContactPage')));
 
 const Layout = () => {
+  const focusMain = () => {
+    const main = document.getElementById('main-content');
+    if (main) {
+      main.focus();
+      main.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
+
   return (
     <div className="min-h-screen flex flex-col bg-gray-50 dark:bg-gray-950 transition-colors">
+      <button
+        type="button"
+        onClick={focusMain}
+        className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:rounded-lg focus:bg-ghana-red focus:px-4 focus:py-2 focus:text-white focus:font-semibold"
+      >
+        Skip to main content
+      </button>
       <BreakingNews />
       <Header />
-      <main className="flex-grow">
+      <main id="main-content" tabIndex={-1} className="flex-grow outline-none">
         <Suspense
           fallback={
-            <div className="min-h-[40vh] flex items-center justify-center text-gray-500 dark:text-gray-400">
+            <div
+              role="status"
+              aria-live="polite"
+              className="min-h-[40vh] flex items-center justify-center text-gray-500 dark:text-gray-400"
+            >
               Loading…
             </div>
           }

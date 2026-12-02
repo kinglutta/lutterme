@@ -10,6 +10,11 @@ export default defineConfig({
     host: '0.0.0.0',
   },
   plugins: [react()],
+  build: {
+    // hls.js is large but only loaded lazily on the live-media route, so the
+    // default 500 kB warning is not actionable here.
+    chunkSizeWarningLimit: 650,
+  },
   resolve: {
     alias: {
       '@': path.resolve(__dirname, '.'),
