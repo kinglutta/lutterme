@@ -63,9 +63,10 @@ const ArticleDetail: React.FC = () => {
     }
   }, [routedArticle, liveArticle, addArticle, getArticle]);
 
+  const articleId = article?.id;
   useEffect(() => {
-    if (article) recordArticleView(article.id);
-  }, [article?.id, recordArticleView]);
+    if (articleId) recordArticleView(articleId);
+  }, [articleId, recordArticleView]);
 
   // Scroll Progress Listener
   useEffect(() => {

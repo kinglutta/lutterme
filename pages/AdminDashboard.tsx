@@ -28,7 +28,6 @@ import {
 import {
   Article,
   ArticleStatus,
-  ApplicationStatus,
   Category,
   WriterApplication,
 } from '../types';
@@ -43,7 +42,6 @@ import {
   setSubscription,
   recordAdImpression,
   getAdImpressions,
-  isAdFree,
   SubscriptionTier,
 } from '../services/subscriptionOperations';
 import { usePublisherGrowth } from '../services/publisherGrowth';
@@ -163,12 +161,9 @@ const AdminDashboard: React.FC = () => {
     reviewPublisherApplication,
     getPendingPublisherApplications,
     publisherLicenses,
-    grantPublisherLicense,
-    revokePublisherLicense,
     getActivePublisherLicenses,
     growthEvents,
     recordGrowthEvent,
-    getGrowthEventCounts,
   } = usePublisherGrowth();
 
   useEffect(() => {

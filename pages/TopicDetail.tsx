@@ -1,8 +1,8 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { useParams, Link, Navigate } from 'react-router-dom';
+import { useParams, Link } from 'react-router-dom';
 import { useForum } from '../context/ForumContext';
 import { useAuth } from '../context/AuthContext';
-import { MessageSquare, ThumbsUp, Eye, Pin, Lock, ArrowLeft, Send, Clock, User } from 'lucide-react';
+import { MessageSquare, ThumbsUp, Eye, Pin, Lock, ArrowLeft, Send, Clock } from 'lucide-react';
 
 const TopicDetail: React.FC = () => {
   const { id } = useParams<{ id: string }>();
@@ -143,7 +143,7 @@ const TopicDetail: React.FC = () => {
 
           {topic.replies.length > 0 ? (
             <div className="space-y-6">
-              {topic.replies.map((reply, index) => {
+              {topic.replies.map(reply => {
                 const hasLiked = user && reply.likedBy.includes(user.id);
                 return (
                   <div key={reply.id} className="flex gap-4">

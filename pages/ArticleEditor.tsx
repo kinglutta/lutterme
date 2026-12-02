@@ -3,7 +3,7 @@ import { useAuth } from '../context/AuthContext';
 import { useArticles } from '../context/ArticleContext';
 import { useParams, useNavigate, Navigate } from 'react-router-dom';
 import { Article, Category, ArticleStatus } from '../types';
-import { Save, ArrowLeft, Upload, Image as ImageIcon, Loader2, Send } from 'lucide-react';
+import { Save, ArrowLeft, Image as ImageIcon, Loader2, Send } from 'lucide-react';
 import SourceLink from '../components/SourceLink';
 import { makeId } from '../utils/storage';
 import { createAnimatedArtwork } from '../services/articleArtwork';
@@ -11,7 +11,7 @@ import { createAnimatedArtwork } from '../services/articleArtwork';
 const ArticleEditor: React.FC = () => {
   const { id } = useParams<{ id: string }>();
   const { user } = useAuth();
-  const { articles, addArticle, updateArticle, getArticle } = useArticles();
+  const { addArticle, updateArticle, getArticle } = useArticles();
   const navigate = useNavigate();
   const [isLoading, setIsLoading] = useState(false);
   const [dragActive, setDragActive] = useState(false);
@@ -47,7 +47,7 @@ const ArticleEditor: React.FC = () => {
     } else if (user) {
         setFormData(prev => ({...prev, author: user.name, authorId: user.id}));
     }
-  }, [id, isEditMode, getArticle, navigate, user]);
+  }, [id, isEditMode, getArticle, navigate, user, workspacePath]);
 
   if (!user || (user.role !== 'admin' && user.role !== 'writer')) {
     return <Navigate to="/" replace />;

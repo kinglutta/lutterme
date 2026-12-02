@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { useApplications } from '../context/ApplicationContext';
 import { Navigate, Link } from 'react-router-dom';
-import { PenTool, Send, Loader2, CheckCircle2, Clock, XCircle, FileText, User, Mail } from 'lucide-react';
+import { PenTool, Send, Loader2, CheckCircle2, Clock, XCircle, User } from 'lucide-react';
 
 const WriterApplication: React.FC = () => {
   const { user } = useAuth();
@@ -71,8 +71,6 @@ const WriterApplication: React.FC = () => {
         };
     }
   };
-
-  const statusDisplay = getStatusDisplay();
 
   if (existingApplication) {
     const status = getStatusDisplay();

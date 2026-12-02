@@ -1,10 +1,8 @@
 import React from 'react';
 import { useAuth } from '../context/AuthContext';
 import { useArticles } from '../context/ArticleContext';
-import { usePersonalization } from '../context/PersonalizationContext';
 import { useApplications } from '../context/ApplicationContext';
 import { Navigate, Link } from 'react-router-dom';
-import NewsCard from '../components/NewsCard';
 import { User, Mail, MessageSquare, PenTool, FileText, LayoutDashboard, CheckCircle2, Clock, XCircle, File, UserPlus } from 'lucide-react';
 import { getCommentedArticleIds } from '../utils/commentStore';
 import { Badge, getUserBadges } from '../utils/badges';
@@ -14,7 +12,6 @@ const Profile: React.FC = () => {
   const { user } = useAuth();
   const { articles } = useArticles();
   const { getUserApplication } = useApplications();
-  const { readingHistory, favoriteCategories, toggleFavoriteCategory, clearReadingHistory } = usePersonalization();
 
   if (!user) {
     return <Navigate to="/signin" replace />;

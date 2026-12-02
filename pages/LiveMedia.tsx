@@ -91,18 +91,18 @@ const LiveMedia: React.FC = () => {
   }, [tvChannels, selectedTV]);
 
   // A single audio element owns playback; context keeps the station/state for the UI.
+  const streamUrl = nowPlaying.station?.streamUrl;
   useEffect(() => {
     const audio = audioRef.current;
     if (!audio) return;
 
-    const station = nowPlaying.station;
-    if (!station) {
+    if (!streamUrl) {
       audio.pause();
       return;
     }
 
-    if (audio.src !== station.streamUrl) {
-      audio.src = station.streamUrl;
+    if (audio.src !== streamUrl) {
+      audio.src = streamUrl;
       audio.load();
     }
     audio.volume = nowPlaying.volume / 100;
@@ -118,8 +118,7 @@ const LiveMedia: React.FC = () => {
       audio.pause();
     }
   }, [
-    nowPlaying.station?.id,
-    nowPlaying.station?.streamUrl,
+    streamUrl,
     nowPlaying.isPlaying,
     nowPlaying.volume,
     setIsPlaying,

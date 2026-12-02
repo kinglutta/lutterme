@@ -18,7 +18,6 @@ import {
   PublisherApplication,
   PublisherApplicationStatus,
   PublisherLicense,
-  LicenseType,
   GrowthEvent,
   GrowthEventType,
 } from '../types';

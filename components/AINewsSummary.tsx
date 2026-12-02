@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { Sparkles, Loader2, AlertCircle, Zap } from 'lucide-react';
 import { generateNewsSummary, isAIConfigured } from '../services/geminiService';
 import { useLiveNews } from '../context/LiveNewsContext';
@@ -30,7 +30,7 @@ const AINewsSummary: React.FC = () => {
       const headlines = liveArticles.slice(0, 5).map(a => a.title);
       const generatedSummary = await generateNewsSummary(headlines);
       setSummary(generatedSummary);
-    } catch (err) {
+    } catch {
       setError('Failed to generate summary. Please try again.');
     } finally {
       setIsLoading(false);

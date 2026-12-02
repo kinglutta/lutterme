@@ -243,21 +243,57 @@ export class HeadManager {
 /** React hook + component to manage document head declaratively. */
 export const useSEO = (props: MetaProps, jsonLd?: JsonLd) => {
   const [manager] = useState(() => new HeadManager());
+  const {
+    title,
+    description,
+    path,
+    image,
+    type,
+    publishedAt,
+    author,
+    section,
+    noIndex,
+    canonical,
+    article,
+  } = props;
+  const articleSourceName = article?.sourceName;
+  const articleSourceUrl = article?.sourceUrl;
 
   useEffect(() => {
-    manager.update(props, jsonLd);
+    manager.update(
+      {
+        title,
+        description,
+        path,
+        image,
+        type,
+        publishedAt,
+        author,
+        section,
+        noIndex,
+        canonical,
+        article:
+          articleSourceName || articleSourceUrl
+            ? { sourceName: articleSourceName, sourceUrl: articleSourceUrl }
+            : undefined,
+      },
+      jsonLd
+    );
     return () => manager.clear();
   }, [
-    props.title,
-    props.description,
-    props.path,
-    props.image,
-    props.type,
-    props.publishedAt,
-    props.author,
-    props.section,
-    props.noIndex,
-    props.canonical,
+    manager,
+    title,
+    description,
+    path,
+    image,
+    type,
+    publishedAt,
+    author,
+    section,
+    noIndex,
+    canonical,
+    articleSourceName,
+    articleSourceUrl,
     jsonLd,
   ]);
 

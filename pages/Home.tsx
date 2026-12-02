@@ -49,9 +49,9 @@ const Home: React.FC = () => {
     const totalViews = publishedArticles.reduce((sum, a) => sum + (a.views || 0), 0);
     const totalSources = new Set(publishedArticles.map(a => a.sourceName).filter(Boolean)).size;
     let a = 0, v = 0, s = 0;
-    const tA = setInterval(() => { a += Math.ceil(totalArticles / 40); if (a >= totalArticles) { a = totalArticles; clearInterval(tA); } setStats({ ...stats, articles: a }); }, 16);
-    const tV = setInterval(() => { v += Math.ceil(totalViews / 40); if (v >= totalViews) { v = totalViews; clearInterval(tV); } setStats({ ...stats, views: v }); }, 16);
-    const tS = setInterval(() => { s += 1; if (s >= totalSources) { s = totalSources; clearInterval(tS); } setStats({ ...stats, sources: s }); }, 60);
+    const tA = setInterval(() => { a += Math.ceil(totalArticles / 40); if (a >= totalArticles) { a = totalArticles; clearInterval(tA); } setStats(prev => ({ ...prev, articles: a })); }, 16);
+    const tV = setInterval(() => { v += Math.ceil(totalViews / 40); if (v >= totalViews) { v = totalViews; clearInterval(tV); } setStats(prev => ({ ...prev, views: v })); }, 16);
+    const tS = setInterval(() => { s += 1; if (s >= totalSources) { s = totalSources; clearInterval(tS); } setStats(prev => ({ ...prev, sources: s })); }, 60);
     return () => { clearInterval(tA); clearInterval(tV); clearInterval(tS); };
   }, [publishedArticles]);
 
