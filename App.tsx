@@ -20,6 +20,7 @@ import { route } from './utils/routeWrapper';
 
 // Route-level code splitting keeps the initial bundle small.
 const AuthorPage = route(lazy(() => import('./pages/AuthorPage')));
+const NewsletterPage = route(lazy(() => import('./pages/NewsletterPage')));
 const Home = route(lazy(() => import('./pages/Home')));
 const SearchResults = route(lazy(() => import('./pages/SearchResults')));
 const ArticleDetail = route(lazy(() => import('./pages/ArticleDetail')));
@@ -102,6 +103,7 @@ const App: React.FC = () => {
                               <Route path="submit-story" element={<SubmitStory />} />
                               <Route path="apply-writer" element={<WriterApplication />} />
                               <Route path="author/:authorId" element={<AuthorPage />} />
+                              <Route path="newsletter" element={<NewsletterPage />} />
                               <Route path="admin" element={<AdminDashboard />} />
                               <Route path="writer" element={<WriterDashboard />} />
                               <Route path="admin/editor" element={<ArticleEditor />} />
