@@ -49,7 +49,7 @@ A writer account is created by applying via `#/apply-writer` and being approved 
 
 ## Run locally
 
-Prerequisites: Node.js and npm.
+Prerequisites: Node.js 24 or newer and npm (Capacitor CLI 9 requires Node ≥ 24; see `.nvmrc`).
 
 1. Install dependencies:
 
@@ -87,6 +87,17 @@ Prerequisites: Node.js and npm.
    ```bash
    npm run dev
    ```
+
+4. Quality checks before shipping:
+
+   ```bash
+   npm run typecheck
+   npm run lint
+   npm test
+   npm run build
+   ```
+
+   CI runs the same gates on every push to `main` before deploying to GitHub Pages.
 
 ## Publisher AutoWire
 
