@@ -9,7 +9,7 @@ Production distribution of LUTTERME via the Capacitor-wrapped Android shell
   - `capacitor.config.ts` — `appId io.lutterme.gh`, `appName LUTTERME`, `webDir dist`
   - `android/` and `ios/` platform projects synced via `npx cap sync`
 - Android release build pipeline (delivered, Phase 10):
-  - `.github/workflows/android-release.yml` — builds the release APK on `main`
+  - `.github/workflows/android-release.yml` — builds the release APK on `main` (Node 24)
 - Release signing credentials (external, required before submission):
   - Android upload keystore + key alias for Google Play App Signing
   - Apple Developer account + distribution certificate + provisioning profile for iOS
@@ -39,10 +39,21 @@ cd android && ./gradlew assembleRelease
 
 ### CI release build
 
-Add the four env vars as GitHub repository secrets (Settings → Secrets and variables → Actions),
-then reference them in `.github/workflows/android-release.yml` before the
-`./gradlew assembleRelease` step. The workflow builds on push to `main` and on
-workflow dispatch.
+The workflow needs **Node.js 24+** because Capacitor CLI 9 requires it. Add these
+GitHub repository secrets (Settings → Secrets and variables → Actions):
+
+| Secret | Purpose |
+|---|---|
+| `ANDROID_KEYSTORE_BASE64` | Base64 of the upload keystore, e.g. `base64 -w0 lutterme-upload.keystore` |
+| `ANDROID_KEYSTORE_PASSWORD` | Keystore password |
+| `ANDROID_KEY_ALIAS` | Key alias |
+| `ANDROID_KEY_PASSWORD` | Key password |
+
+`.github/workflows/android-release.yml` decodes the keystore into a temporary
+file, sets `ANDROID_KEYSTORE` to that path, then runs `./gradlew assembleRelease`.
+When `ANDROID_KEYSTORE_BASE64` is absent, the job builds a **debug** APK instead
+so the native project is still compile-tested and CI stays green. The workflow
+runs on push to `main` and on workflow dispatch.
 
 ## Google Play Store submission
 
