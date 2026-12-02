@@ -8,7 +8,7 @@
  * - Push: render breaking-news notifications sent by the backend.
  */
 
-const CACHE_VERSION = 'lutterme-v4';
+const CACHE_VERSION = 'lutterme-v5';
 const OFFLINE_FALLBACK = '/lutterme/';
 const CORE_ASSETS = [
   OFFLINE_FALLBACK,
@@ -43,7 +43,9 @@ const isNavigationRequest = request =>
 
 const networkFirst = async request => {
   try {
-    const response = await fetch(request);
+    // Bypass the HTTP cache for navigations so a new deployment cannot serve
+    // an old index.html that points at hashed assets which no longer exist.
+    const response = await fetch(request, { cache: 'no-store' });
     if (response && response.ok) {
       const cache = await caches.open(CACHE_VERSION);
       cache.put(request, response.clone());

@@ -15,9 +15,24 @@ root.render(
 );
 
 if ('serviceWorker' in navigator && import.meta.env.PROD) {
+  const hadController = !!navigator.serviceWorker.controller;
+  let reloading = false;
+
+  // A new service worker claiming the page means the shell may now reference
+  // a different hashed bundle. Reload once so the running JS and the cached
+  // assets always come from the same deployment.
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (!hadController || reloading) return;
+    reloading = true;
+    window.location.reload();
+  });
+
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('/lutterme/sw.js').catch(error => {
-      console.warn('LUTTERME service worker registration failed:', error);
-    });
+    navigator.serviceWorker
+      .register('/lutterme/sw.js', { scope: '/lutterme/', updateViaCache: 'none' })
+      .then(registration => registration.update())
+      .catch(error => {
+        console.warn('LUTTERME service worker registration failed:', error);
+      });
   });
 }
