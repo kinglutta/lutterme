@@ -42,7 +42,7 @@ Understanding that Ghanaians have diverse media consumption habits, LUTTERME inc
 
 ## A Roadmap for the Future
 
-The platform's strategic roadmap is now upgraded and complete across its first eight delivery phases, with Phase 9 — Production Native Apps & Backend — in progress on native shell, backend client and push delivery foundations, and Phase 10 — Production Growth & Native Store Launch — preparing the following stage. Delivery continues behind the local demo workspaces while the public roadmap reflects the current shipped scope.
+The platform's strategic roadmap is complete across its first nine delivery phases, including Phase 9 — Production Native Apps & Backend. Phase 10 — Production Growth & Native Store Launch — is in progress: the platform hardening, SEO, PWA and native release pipeline are delivered, while store submission awaits external signing credentials. Delivery continues behind the local demo workspaces while the public roadmap reflects the current shipped scope.
 
 ## Commitment to Accessibility
 
@@ -358,7 +358,7 @@ export const ROADMAP_DATA: RoadmapItem[] = [
   {
     phase: 'Phase 10',
     title: 'Production Growth & Native Store Launch',
-    description: 'Next delivery phase: launch the production native distribution, backend operations, paid reader experiences and publisher growth loops following the native/backend foundation.',
+    description: 'In progress: production hardening, SEO, PWA assets and native release automation are shipped; final iOS and Android store submissions await external signing credentials.',
     timeline: 'Q3 2027',
     status: 'in-progress',
     highlights: [
@@ -374,6 +374,10 @@ export const ROADMAP_DATA: RoadmapItem[] = [
       'Backend operations hardening and migration completion delivered: health check, bounded request timeout, offline write auto-flush and unified admin ops status.',
       'Paid subscription and advertising operations delivered: reader tiers (Free/Supporter/Premium), ad impression tracking, sponsor campaigns and admin ops panel.',
       'Publisher onboarding, licensing partnerships and growth analytics delivered: publisher application/review workflow, source licence registry and reader-growth event tracking.',
+      'Production hardening delivered: strict TypeScript, ESLint/Prettier, a Vitest suite and CI quality gates (typecheck, lint, test, build).',
+      'Compiled local Tailwind build, hardened service worker, PNG social/PWA icons and per-page SEO with structured data across the public site.',
+      'Node 24 toolchain, production dependency advisory remediation and a resilient Android CI build with a debug fallback until signing secrets are configured.',
+      'Editorial standards page published covering source credit, corrections, human review and AI transparency.',
       'International localization and accessibility rollout.',
     ],
   },
