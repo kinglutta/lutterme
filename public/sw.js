@@ -8,9 +8,16 @@
  * - Push: render breaking-news notifications sent by the backend.
  */
 
-const CACHE_VERSION = 'lutterme-v3';
+const CACHE_VERSION = 'lutterme-v4';
 const OFFLINE_FALLBACK = '/lutterme/';
-const CORE_ASSETS = [OFFLINE_FALLBACK, '/lutterme/manifest.webmanifest', '/lutterme/sitemap.xml'];
+const CORE_ASSETS = [
+  OFFLINE_FALLBACK,
+  '/lutterme/manifest.webmanifest',
+  '/lutterme/sitemap.xml',
+  '/lutterme/assets/icon-192.png',
+  '/lutterme/assets/icon-512.png',
+  '/lutterme/assets/apple-touch-icon.png',
+];
 
 self.addEventListener('install', event => {
   event.waitUntil(
@@ -100,8 +107,8 @@ self.addEventListener('push', event => {
   const title = payload.title || 'LUTTERME breaking news';
   const options = {
     body: payload.body || 'Open LUTTERME for the latest verified update.',
-    icon: '/lutterme/assets/icon.svg',
-    badge: '/lutterme/assets/icon.svg',
+    icon: '/lutterme/assets/icon-192.png',
+    badge: '/lutterme/assets/icon-192.png',
     data: { url: payload.url || OFFLINE_FALLBACK },
     tag: payload.tag || 'lutterme-breaking',
     renotify: true,

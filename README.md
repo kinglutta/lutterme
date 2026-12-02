@@ -6,7 +6,7 @@
 
 A React + TypeScript news and community app with a browser-based publisher AutoWire for Ghana and world news, live Ghana media, and local demo workspaces.
 
-> **Note:** Authentication, article editing and forum activity are local demos stored in your browser. There is no backend; aside from the demo admin credential below, passwords are not verified or stored. The built-in Ghana-focused starter articles are editorial samples. Styling currently loads the Tailwind Play CDN at runtime, so the interface needs network access and the CDN should be replaced with a compiled stylesheet before production deployment.
+> **Note:** Authentication, article editing and forum activity are local demos stored in your browser. There is no backend; aside from the demo admin credential below, passwords are not verified or stored. The built-in Ghana-focused starter articles are editorial samples. Styling is compiled locally with Tailwind + PostCSS at build time, so the production interface does not depend on a runtime CDN.
 
 ## Design & Visual Identity
 
@@ -16,7 +16,9 @@ LUTTERME wears its Ghanaian heritage on its sleeve — literally. The interface 
 | --- | --- | --- |
 | Favicon | `public/assets/favicon.svg` | Black star on the Ghana flag tricolor |
 | Hero banner | `public/assets/hero-banner.svg` | Full-bleed homepage masthead |
-| Social / OG image | `public/assets/og-image.svg` | Link preview card |
+| Social / OG image | `public/assets/og-image.png` | Link preview card (1200×630 PNG) |
+| App icons | `public/assets/icon-{192,512}.png`, `apple-touch-icon.png` | PWA install + iOS home screen |
+| Maskable icons | `public/assets/icon-maskable-{192,512}.png` | Android adaptive icons |
 | Category artwork | `public/assets/category-{news,sports,business,technology,entertainment,lifestyle}.svg` | Category section headers & multimedia strips |
 | Animated fallback | `services/articleArtwork.ts` | Deterministic SVG artwork when a publisher image is unavailable |
 

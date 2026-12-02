@@ -13,7 +13,8 @@ export const SITE_NAME = 'LUTTERME — Ghana\'s Modern Pulse';
 export const SITE_DESCRIPTION =
   'Real-time Ghana news, sports, business, entertainment, and community media with live radio and TV. Credited publisher briefs, animated artwork, and in-app reading without leaving the site.';
 export const TWITTER_HANDLE = '@lutterme';
-export const DEFAULT_IMAGE = '/lutterme/assets/og-image.svg';
+export const DEFAULT_IMAGE = '/lutterme/assets/og-image.png';
+export const LOGO_IMAGE = '/lutterme/assets/icon-512.png';
 
 /** Build a fully-qualified URL for a path. */
 export const siteUrl = (path: string): string => {
@@ -28,7 +29,7 @@ export const organizationJsonLd = () => ({
   '@id': `${SITE_URL}/#organization`,
   name: 'LUTTERME Media Group',
   url: SITE_URL,
-  logo: `${SITE_URL}${DEFAULT_IMAGE}`,
+  logo: `${SITE_URL}${LOGO_IMAGE}`,
   image: `${SITE_URL}${DEFAULT_IMAGE}`,
   description: SITE_DESCRIPTION,
   founder: 'LUTTERME Media Group',
