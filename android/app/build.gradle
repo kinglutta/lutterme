@@ -28,18 +28,26 @@ android {
         // before running a release build:
         //   ANDROID_KEYSTORE, ANDROID_KEYSTORE_PASSWORD,
         //   ANDROID_KEY_ALIAS, ANDROID_KEY_PASSWORD
-        release {
-            storeFile file(System.env.ANDROID_KEYSTORE ?: '')
-            storePassword System.env.ANDROID_KEYSTORE_PASSWORD ?: ''
-            keyAlias System.env.ANDROID_KEY_ALIAS ?: ''
-            keyPassword System.env.ANDROID_KEY_PASSWORD ?: ''
+        //
+        // Only register the release config when a keystore is actually
+        // provided. Gradle fails to configure an empty storeFile, which would
+        // break debug builds on machines and CI runs without signing secrets.
+        if (System.env.ANDROID_KEYSTORE) {
+            release {
+                storeFile file(System.env.ANDROID_KEYSTORE)
+                storePassword System.env.ANDROID_KEYSTORE_PASSWORD ?: ''
+                keyAlias System.env.ANDROID_KEY_ALIAS ?: ''
+                keyPassword System.env.ANDROID_KEY_PASSWORD ?: ''
+            }
         }
     }
     buildTypes {
         release {
             minifyEnabled true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
-            signingConfig signingConfigs.release
+            if (System.env.ANDROID_KEYSTORE) {
+                signingConfig signingConfigs.release
+            }
         }
     }
 }
